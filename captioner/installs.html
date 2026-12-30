@@ -77,15 +77,16 @@
     <div class="sub" id="count-sub"></div>
   </div>
 
-  <h2>Install captioner — one command</h2>
+  <h2>Install captioner</h2>
   <p>Captioner runs inside <a href="https://www.anthropic.com/claude-code">Claude Code</a> (it provides the image-reading vision). You need Python&nbsp;3.9+. In your Terminal, run:</p>
-<pre><code>curl -L https://github.com/jbenhart44/captioner/releases/download/v0.4.0/captioner-0.4.0.zip -o captioner.zip \
-  &amp;&amp; unzip -o captioner.zip &amp;&amp; cd captioner-0.4.0 \
-  &amp;&amp; pip install -r requirements.txt &amp;&amp; bash install.sh</code></pre>
+<pre><code>curl -L https://github.com/jbenhart44/captioner/releases/download/v0.6.2/captioner-0.6.2.zip -o captioner.zip
+unzip -o captioner.zip
+bash captioner-0.6.2/install.sh</code></pre>
+  <p>If the installer reports a missing Python package, run the command it prints.</p>
   <p><strong>Where it lands:</strong> the installer sets captioner up in your Claude Code skills directory at <code>~/.claude/skills/captioner</code> — that one path is all it touches. Restart Claude Code, then run:</p>
 <pre><code>/captioner &lt;path-to-your-deck.pptx-or-a-folder-of-decks&gt;</code></pre>
-  <p>Add <code>--write-descr</code> to also write screen-reader alt-text, or <code>--descr-only</code> for alt-text with no visible captions. Your original <code>.pptx</code> is never changed — captioner writes a new captioned copy.</p>
-  <p class="note">Using Claude Code to install it? Just tell Claude: <em>&ldquo;install captioner from github.com/jbenhart44/captioner using the one-command install in the README.&rdquo;</em> Prefer git? <code>git clone</code> the repo and run the same <code>pip install</code> + <code>bash install.sh</code> steps.</p>
+  <p>Captioner asks whether you want screen-reader alt-text, visible captions, or both. Your original <code>.pptx</code> is never changed — captioner writes a new captioned copy.</p>
+  <p class="note">Using Claude Code to install it? Just tell Claude: <em>&ldquo;install captioner from github.com/jbenhart44/captioner using the Install steps in the README.&rdquo;</em> Prefer git? <code>git clone</code> the repo, check out <code>v0.6.2</code>, and run <code>bash install.sh</code>.</p>
 
   <footer>
     Jake Benhart · NC State University · College of Engineering · Operations Research<br>

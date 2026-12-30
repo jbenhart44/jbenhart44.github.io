@@ -302,6 +302,7 @@
     </a>
   </div>
   <nav>
+    <a href="#two-ways">Two ways to use it</a>
     <a href="#why">Why</a>
     <a href="#what-it-does">What it does</a>
     <a href="#capabilities">Capabilities</a>
@@ -310,7 +311,26 @@
   </nav>
 </header>
 
+<section id="two-ways">
+<h2>Two ways to use it</h2>
+<p>Both ways ask what you want: <strong>alt-text, captions on the slides, or both</strong>. Both write a new copy, so your original deck does not change. Either way, read every caption before you share the deck.</p>
+
+<h3>Option 1: Use it with Claude (nothing to install)</h3>
+<ol class="steps">
+  <li>Download the <a href="https://github.com/jbenhart44/captioner/blob/main/captioner-plan-for-claude.md">Captioner plan file</a>. On that page, click the <strong>Download raw file</strong> button (an arrow pointing down).</li>
+  <li>Open <a href="https://claude.ai">Claude</a>, start a new chat, and attach the plan file and your <code>.pptx</code> deck.</li>
+  <li>Send this message: <strong>Follow the plan in this file for my slide deck.</strong></li>
+  <li>Tell Claude your field and the class name, and choose alt-text, captions, or both.</li>
+  <li>Read the captions, ask Claude for any changes, and download the new deck. You can change what a caption says, which side of the picture it is on, its text size or its color.</li>
+</ol>
+<p>This is the quickest way for one deck. The plan file carries its own small script, simpler than the version described on the rest of this page. Do not attach slides with student records.</p>
+
+<h3>Option 2: Use it with Claude Code</h3>
+<p><a href="#install">Install captioner</a>, then type <code>/captioner</code> and the path to a deck or a folder of decks. Choose this if you caption decks often. The rest of this page describes this version.</p>
+</section>
+
 <section id="why">
+<h2>Why</h2>
 <p class="lede"><strong>What it does:</strong> for every picture in a <code>.pptx</code> deck, captioner writes a short caption identifying the image and — for pictures with no alt-text — authors the screen-reader alt-text (the OOXML <code>descr</code> field), across the whole deck in one run.</p>
 <p class="lede"><strong>How it does it:</strong> it reads each embedded image with Claude Code&rsquo;s vision, writes the caption and alt-text into a <em>copy</em> of the deck (the original is never touched), and checks every result against an automated verification gate before it ships. Existing alt-text is preserved; decorative images are marked decorative so screen readers skip them.</p>
 <p class="lede"><strong>Why it matters:</strong> pictures without alt-text are invisible to a screen reader — a student using one hears nothing where the visual should be. Captioner fills that gap at deck scale instead of picture-by-picture by hand, and leaves an auditable record of every change.</p>
@@ -350,7 +370,7 @@
 <h2>What it does</h2>
 <p>For every picture in a <code>.pptx</code> deck, captioner inserts a short (5–15 word) italic caption directly below the image. The caption identifies <em>what the picture is</em> — so sighted students know at a glance, and so a reviewer has a written record of every visual on every slide.</p>
 <p>Captioner can also (with <code>--write-descr</code>, opt-in) author the OOXML <code>descr</code> attribute — the alt-text a screen reader announces — for pictures that have none, while <em>preserving</em> any alt-text a deck already carries and marking decorative images as decorative. Two independent layers: the visible caption on the slide canvas, and the invisible alt-text inside the file that assistive technology reads.</p>
-<p>Each run is non-destructive — <strong>your original <code>.pptx</code> is preserved untouched</strong> — idempotent (re-runs replace prior captions cleanly, and a re-run on an already-captioned deck without <code>--update-existing</code> is refused rather than doubling its captions), and produces a per-deck audit CSV that records the exact action taken on every shape.</p>
+<p>Each run is non-destructive — <strong>your original <code>.pptx</code> is preserved untouched</strong>. A run never captions a deck twice, and never overwrites a captioned deck you have edited since: it keeps your copy and stops. Each run produces a per-deck audit CSV that records the exact action taken on every shape.</p>
 
 <h3>Review and fix by slide number</h3>
 <p>The generated wording is meant to be reviewed. When a reviewer wants a change, captioner edits that caption or alt-text in place by deck and slide number — <code>fix_captions.py --slide 20 --text "…"</code> — leaving the rest of the deck untouched and backing up the file first. Corrections are one command per slide, not a re-run of the whole deck.</p>
@@ -364,7 +384,7 @@
 <ul>
 <li>a new captioned copy at <code>&lt;work_dir&gt;/captioned_decks/&lt;deck&gt;_captioned.pptx</code></li>
 <li>a per-deck audit trail at <code>&lt;work_dir&gt;/audit/&lt;deck&gt;_audit.csv</code> (plus <code>&lt;deck&gt;_descr_audit.csv</code> when you pass <code>--write-descr</code>)</li>
-<li>with the default QC pass, flag-only quality-check files at <code>&lt;work_dir&gt;/qc/&lt;deck&gt;_spellcheck.csv</code> and <code>&lt;work_dir&gt;/qc/&lt;deck&gt;_qc.csv</code></li>
+<li>with the optional <code>--spellcheck</code> and <code>--dateqc</code> checks, flag-only files at <code>&lt;work_dir&gt;/qc/&lt;deck&gt;_spellcheck.csv</code> and <code>&lt;work_dir&gt;/qc/&lt;deck&gt;_qc.csv</code></li>
 </ul>
 <p>The installer itself touches exactly one path on your system, <code>~/.claude/skills/captioner</code> (or <code>$CLAUDE_SKILLS_DIR/captioner</code>), and announces what it is about to do there before it acts (see <a href="#install">Install</a>).</p>
 </section>
@@ -396,11 +416,11 @@
 
 <li><strong>No overlaps, ever</strong> — Two captions never touch, a caption never lands inside a <em>different</em> picture, and nothing intrudes the footer-clearance band (configurable). When no clean position exists, the row is recorded as <code>flagged-no-slot</code> — never forced into a bad spot.</li>
 
-<li><strong>Six-pattern placement gate, plus alt-text coverage</strong> — Every run is checked by an independent verifier for six placement defect classes in 2D coordinates — text-overlap, footer intrusion, caption-inside-picture, caption-on-caption, caption text overflow, and a band caption burying a small/structural picture — plus (with <code>--descr</code>) an alt-text coverage gate that confirms every picture is either given a <code>descr</code> value or marked decorative. It exits non-zero on any defect; intentional skips are recognized as known-skips, not failures.</li>
+<li><strong>Seven-pattern placement gate, plus alt-text coverage</strong> — Every caption is checked for seven placement defect classes in 2D coordinates — text overlap, footer intrusion, caption inside a picture, caption on caption, text overflow, a band caption burying a small picture, and off-slide — plus (with <code>--descr</code>) an alt-text coverage gate that confirms every picture has usable alt-text or is marked decorative; a file name does not count. It exits non-zero on any defect; intentional skips are recognized as known-skips, not failures.</li>
 
-<li><strong>Audit CSV trail &amp; idempotent re-runs</strong> — Every action the tool takes on every shape is logged to a per-deck CSV alongside the output. Caption shapes carry a content-hash name, so re-runs (<code>--update-existing</code>) replace prior captions cleanly — no duplicates accumulate — and hand-edited captions are preserved rather than clobbered.</li>
+<li><strong>Audit CSV trail &amp; safe re-runs</strong> — Every action the tool takes on every shape is logged to a per-deck CSV alongside the output. Caption shapes carry a content-hash name, so re-runs (<code>--update-existing</code>) replace prior captions cleanly and no duplicates accumulate. If you edited the captioned deck since the last run, captioner keeps a copy of your version and stops instead of writing over it.</li>
 
-<li><strong>Configurable &amp; non-destructive</strong> — The source <code>.pptx</code> is preserved untouched. A free-text deck context can bias vocabulary; toggles include <code>--no-smartart</code>, <code>--bg-repeat-threshold</code>, and a default-on, whitelist-aware spell-check / date QC pass (<code>--quick</code> / <code>--no-spellcheck</code> / <code>--no-dateqc</code>) that never silently &ldquo;corrects&rdquo; a real proper noun.</li>
+<li><strong>Configurable &amp; non-destructive</strong> — The source <code>.pptx</code> is preserved untouched. A free-text deck context can bias vocabulary; toggles include <code>--no-smartart</code>, <code>--bg-repeat-threshold</code>, and optional spell-check and date checks (<code>--spellcheck</code> / <code>--dateqc</code>) that only flag and never change your words.</li>
 
 <li><strong>Per-slide correction loop <span style="font-weight:normal;color:var(--gray-600)">(new in v0.2.5)</span>.</strong> When a reviewer spots a problem on a specific slide &mdash; &ldquo;slide&nbsp;5&rsquo;s caption box is too big,&rdquo; &ldquo;slide&nbsp;12&rsquo;s caption overlaps the photo,&rdquo; &ldquo;slide&nbsp;3&rsquo;s caption is wrong&rdquo; &mdash; <code>fix_captions.py</code> applies the fix <em>in place, by slide number</em>, editing only the named caption and leaving the rest of the deck untouched (the deck is backed up first). It covers all four kinds of fix: resize (<code>--shrink-box</code>), reposition (<code>--move below|above|left|right</code>), restyle (font / color / a fully transparent card), and retext. Every move is re-checked against the same placement rules and refused if it would create a new overlap; <code>--dry-run</code> previews and <code>--verify</code> re-scans before handoff.</li>
 </ol>
@@ -409,31 +429,31 @@
 
 <section id="reliability">
 <h2>Reliability</h2>
-<p>What backs each run is the verification gate, not a track record: every deck is checked by an independent verifier for six placement defect classes (text-overlap, footer intrusion, caption-inside-picture, caption-on-caption, text overflow, and a band caption burying a small picture) in 2D coordinates, plus — with <code>--descr</code> — an alt-text coverage gate. The verifier exits non-zero on any defect, so a caption over text, off-slide, inside another picture, or overlapping another caption cannot ship silently. It handles a wide range of layouts: title slides, dense bulleted content, photo grids, SmartArt icon strips, full-bleed backgrounds, and dark section dividers.</p>
+<p>What backs each run is the verification gate, not a track record: every caption is checked for seven placement defect classes (text overlap, footer intrusion, caption inside a picture, caption on caption, text overflow, a band caption burying a small picture, and off-slide) in 2D coordinates, plus — with <code>--descr</code> — an alt-text coverage gate. The verifier exits non-zero on any defect, so a caption over text, off-slide, inside another picture, or overlapping another caption cannot ship silently. It handles a wide range of layouts: title slides, dense bulleted content, photo grids, SmartArt icon strips, full-bleed backgrounds, and dark section dividers.</p>
 <p>Runs are non-destructive — the original <code>.pptx</code> is preserved untouched — and every action is logged in a per-deck audit CSV for review and editing before sharing.</p>
-<p>The tests are held to the same standard. Four test suites (a smoke run on a bundled deck, the alt-text engine, placement safety, and re-run protection) run on Linux and macOS for every change, and a mutation check injects the defects they exist to prevent — a caption allowed over an obstacle, a hand-edited caption deleted on re-run, existing alt-text overwritten, a captioned deck captioned twice — and requires the matching suite to report that check as failed. <a href="https://github.com/jbenhart44/captioner/actions/workflows/tests.yml">See the test runs</a>.</p>
+<p>The tests are held to the same standard. Five test suites (a smoke run on a bundled deck, the alt-text engine, placement safety, re-run protection, and one shared placement gate) run on Linux and macOS for every change, and a mutation check injects the defects they exist to prevent — a caption allowed over an obstacle, a hand-edited caption deleted on re-run, existing alt-text overwritten, a captioned deck captioned twice — and requires the matching suite to report that check as failed. <a href="https://github.com/jbenhart44/captioner/actions/workflows/tests.yml">See the test runs</a>.</p>
 </section>
 
 <section id="install">
 <h2>Install</h2>
 
 <div class="callout">
-  <p><strong>Before you start:</strong> the steps below are typed into your computer&rsquo;s command-line <strong>Terminal</strong> (on macOS, open <em>Terminal</em> from Spotlight; on Windows, use the WSL or Git Bash shell). If working at a terminal is unfamiliar, this is a good point to hand the link to your IT or instructional-design team, who can run these steps for you.</p>
-  <p><strong>Prerequisite:</strong> <a href="https://www.anthropic.com/claude-code">Claude Code</a> must be installed — it provides the image-reading (vision) capability the workflow depends on. Captioner runs inside Claude Code, not as a standalone program. You also need <a href="https://www.python.org/downloads/">Python 3.9+</a> with <code>git</code> available; the Python packages (<code>python-pptx</code>, <code>lxml</code>, <code>Pillow</code>, <code>pyspellchecker</code>) install in the steps below from <code>requirements.txt</code>.</p>
+  <p><strong>Before you start:</strong> these steps are for Option 2, Claude Code. With <a href="#two-ways">Option 1</a> there is nothing to install. The steps below are typed into your computer&rsquo;s command-line <strong>Terminal</strong> (on macOS, open <em>Terminal</em> from Spotlight; on Windows, use Git Bash; Windows is not tested). If working at a terminal is unfamiliar, this is a good point to hand the link to your IT or instructional-design team, who can run these steps for you.</p>
+  <p><strong>Prerequisite:</strong> <a href="https://www.anthropic.com/claude-code">Claude Code</a> must be installed — it provides the image-reading (vision) capability the workflow depends on. Captioner runs inside Claude Code, not as a standalone program. You also need <a href="https://www.python.org/downloads/">Python 3.9+</a> with the packages <code>python-pptx</code>, <code>lxml</code> and <code>Pillow</code>. The installer checks for them and prints the command to run if one is missing.</p>
 </div>
 
 <ol class="steps">
   <li>
-    <strong>Download and set up captioner &mdash; one command.</strong><br>
-    <pre><code>curl -L https://github.com/jbenhart44/captioner/releases/download/v0.5.0/captioner-0.5.0.zip -o captioner.zip \
-  &amp;&amp; unzip -o captioner.zip &amp;&amp; cd captioner-0.5.0 \
-  &amp;&amp; pip install -r requirements.txt &amp;&amp; bash install.sh</code></pre>
-    This downloads the v0.5.0 release, installs the Python dependencies, and runs the installer. <strong>Where it goes:</strong> the installer places captioner in your Claude Code skills directory at <code>~/.claude/skills/captioner</code> &mdash; that one path is all it touches, and it prints exactly what it does before it acts. You can run the command from any folder; the download unzips into a <code>captioner-0.5.0/</code> folder in whatever directory you&rsquo;re in.
+    <strong>Download and set up captioner &mdash; three lines.</strong><br>
+    <pre><code>curl -L https://github.com/jbenhart44/captioner/releases/download/v0.6.2/captioner-0.6.2.zip -o captioner.zip
+unzip -o captioner.zip
+bash captioner-0.6.2/install.sh</code></pre>
+    This downloads the v0.6.2 release, copies captioner into Claude Code, and checks its Python packages. If it reports a missing package, run the command it prints. <strong>Where it goes:</strong> the installer places captioner in your Claude Code skills directory at <code>~/.claude/skills/captioner</code> &mdash; that one path is all it touches, and it prints exactly what it does before it acts. Once it finishes you can delete <code>captioner.zip</code> and the <code>captioner-0.6.2/</code> folder.
   </li>
   <li>
     <strong>Restart Claude Code, then use it.</strong> Once Claude Code restarts it picks up the skill automatically. Caption a deck with:<br>
     <pre><code>/captioner &lt;path-to-your-deck.pptx-or-a-folder-of-decks&gt;</code></pre>
-    Add <code>--write-descr</code> to also write screen-reader alt-text, or <code>--descr-only</code> for alt-text with no visible captions. Captioner reads your <code>.pptx</code>, and writes a <em>new</em> captioned copy plus an audit CSV into a working folder &mdash; your original file is never changed.
+    Captioner asks whether you want screen-reader alt-text, visible captions, or both. It reads your <code>.pptx</code>, and writes a <em>new</em> captioned copy plus an audit CSV into a working folder &mdash; your original file is never changed.
   </li>
   <li>
     <strong>Check the alt-text you wrote</strong> &mdash; alt-text is invisible in the normal PowerPoint view. To see it, open the deck in PowerPoint, right-click a picture &rarr; <em>View Alt Text</em>, or run <em>Review &rarr; Check Accessibility</em>. Confirm the wording is accurate before you rely on it.
@@ -441,22 +461,21 @@
 </ol>
 
 <p class="note" style="font-size:0.9rem;color:var(--gray-600);">
-  Prefer git? <code>git clone https://github.com/jbenhart44/captioner.git &amp;&amp; cd captioner &amp;&amp; git checkout v0.5.0 &amp;&amp; pip install -r requirements.txt &amp;&amp; bash install.sh</code> works too.
+  Prefer git? <code>git clone https://github.com/jbenhart44/captioner.git &amp;&amp; cd captioner &amp;&amp; git checkout v0.6.2 &amp;&amp; bash install.sh</code> works too. Keep that folder: the installer links to it.
 </p>
 
 <p style="font-size: 0.9rem; color: var(--gray-600); margin-top: -0.5rem;">
   Prefer a versioned archive for citation?
-  <a href="https://github.com/jbenhart44/captioner/releases/tag/v0.5.0">Download the v0.5.0 tarball</a>
+  <a href="https://github.com/jbenhart44/captioner/releases/tag/v0.6.2">Download the v0.6.2 tarball</a>
   &middot;
   <a href="https://github.com/jbenhart44/captioner/releases">All releases &amp; notes</a>
 </p>
 
 <h3>Updating to a new version</h3>
-<pre><code>cd captioner
-git fetch --tags
-git checkout &lt;new-version-tag&gt;      # e.g. v0.5.0 — replace with the version you want
-pip install -r requirements.txt     # re-run: cheap, and a version bump can add a dependency
-bash install.sh                     # safe to re-run — a same-target relink just prints "nothing to do"</code></pre>
+<p>Run the install steps again with the new version number; the installer replaces the old copy. From a git checkout:</p>
+<pre><code>git fetch --tags
+git checkout &lt;new-version-tag&gt;      # e.g. v0.6.2
+bash install.sh</code></pre>
 <p style="font-size: 0.9rem; color: var(--gray-600); margin-top: -0.5rem;">
   Then restart Claude Code. Stay on a tagged release — do not run <code>git checkout main</code> or <code>git pull</code>, which can pull unreleased work instead of a stable version.
 </p>
