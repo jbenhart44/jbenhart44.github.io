@@ -315,24 +315,24 @@
 <h2>Two ways to use it</h2>
 <p>Both ways ask what you want: <strong>alt-text, captions on the slides, or both</strong>. Both write a new copy, so your original deck does not change. Either way, read every caption before you share the deck.</p>
 
-<h3>Option 1: Use it with Claude (nothing to install)</h3>
+<h3>Option 1: Use it with an LLM (nothing to install)</h3>
 <ol class="steps">
   <li>Download the <a href="https://github.com/jbenhart44/captioner/blob/main/captioner-plan-for-claude.md">Captioner plan file</a>. On that page, click the <strong>Download raw file</strong> button (an arrow pointing down).</li>
-  <li>Open <a href="https://claude.ai">Claude</a>, start a new chat, and attach the plan file and your <code>.pptx</code> deck.</li>
+  <li>Open your LLM, start a new chat, and attach the plan file and your <code>.pptx</code> deck.</li>
   <li>Send this message: <strong>Follow the plan in this file for my slide deck.</strong></li>
-  <li>Tell Claude your field and the class name, and choose alt-text, captions, or both.</li>
-  <li>Read the captions, ask Claude for any changes, and download the new deck. You can change what a caption says, which side of the picture it is on, its text size or its color.</li>
+  <li>Tell it your field and the class name, and choose alt-text, captions, or both.</li>
+  <li>Read the captions, ask it for any changes, and download the new deck. You can change what a caption says, which side of the picture it is on, its text size or its color.</li>
 </ol>
-<p>This is the quickest way for one deck. The plan file carries its own small script, simpler than the version described on the rest of this page. Do not attach slides with student records.</p>
+<p>This is the quickest way for one deck. It is tested with <a href="https://claude.ai">Claude</a>. Another LLM would have to run code and create files, and none has been tried yet. The plan file carries its own small script, simpler than the version described on the rest of this page. Do not attach slides with student records.</p>
 
-<h3>Option 2: Use it with Claude Code</h3>
+<h3>Option 2: Use it with a CLI</h3>
 <p><a href="#install">Install captioner</a>, then type <code>/captioner</code> and the path to a deck or a folder of decks. Choose this if you caption decks often. The rest of this page describes this version.</p>
 </section>
 
 <section id="why">
 <h2>Why</h2>
 <p class="lede"><strong>What it does:</strong> for every picture in a <code>.pptx</code> deck, captioner writes a short caption identifying the image and — for pictures with no alt-text — authors the screen-reader alt-text (the OOXML <code>descr</code> field), across the whole deck in one run.</p>
-<p class="lede"><strong>How it does it:</strong> it reads each embedded image with Claude Code&rsquo;s vision, writes the caption and alt-text into a <em>copy</em> of the deck (the original is never touched), and checks every result against an automated verification gate before it ships. Existing alt-text is preserved; decorative images are marked decorative so screen readers skip them.</p>
+<p class="lede"><strong>How it does it:</strong> it reads each embedded image with an LLM&rsquo;s vision, writes the caption and alt-text into a <em>copy</em> of the deck (the original is never touched), and checks every result against an automated verification gate before it ships. Existing alt-text is preserved; decorative images are marked decorative so screen readers skip them.</p>
 <p class="lede"><strong>Why it matters:</strong> pictures without alt-text are invisible to a screen reader — a student using one hears nothing where the visual should be. Captioner fills that gap at deck scale instead of picture-by-picture by hand, and leaves an auditable record of every change.</p>
 
 <div class="callout">
@@ -380,7 +380,7 @@
 <p>Those field names are just examples of the kind of context you can pass — the tool has no built-in subject list and isn&rsquo;t benchmarked per field, so quality tracks the context and images you give it.</p>
 
 <h3>What captioner reads and writes</h3>
-<p>Captioner <strong>reads</strong> the <code>.pptx</code> file(s) you point it at and the images embedded inside them (the picture content is processed by Claude Code&rsquo;s vision — see the note at the bottom of the page about where that data goes). Your <strong>original <code>.pptx</code> is never modified.</strong> Each run <strong>writes</strong> into a working directory you choose:</p>
+<p>Captioner <strong>reads</strong> the <code>.pptx</code> file(s) you point it at and the images embedded inside them (the picture content is processed by the LLM&rsquo;s vision — see the note at the bottom of the page about where that data goes). Your <strong>original <code>.pptx</code> is never modified.</strong> Each run <strong>writes</strong> into a working directory you choose:</p>
 <ul>
 <li>a new captioned copy at <code>&lt;work_dir&gt;/captioned_decks/&lt;deck&gt;_captioned.pptx</code></li>
 <li>a per-deck audit trail at <code>&lt;work_dir&gt;/audit/&lt;deck&gt;_audit.csv</code> (plus <code>&lt;deck&gt;_descr_audit.csv</code> when you pass <code>--write-descr</code>)</li>
@@ -438,8 +438,8 @@
 <h2>Install</h2>
 
 <div class="callout">
-  <p><strong>Before you start:</strong> these steps are for Option 2, Claude Code. With <a href="#two-ways">Option 1</a> there is nothing to install. The steps below are typed into your computer&rsquo;s command-line <strong>Terminal</strong> (on macOS, open <em>Terminal</em> from Spotlight; on Windows, use Git Bash; Windows is not tested). If working at a terminal is unfamiliar, this is a good point to hand the link to your IT or instructional-design team, who can run these steps for you.</p>
-  <p><strong>Prerequisite:</strong> <a href="https://www.anthropic.com/claude-code">Claude Code</a> must be installed — it provides the image-reading (vision) capability the workflow depends on. Captioner runs inside Claude Code, not as a standalone program. You also need <a href="https://www.python.org/downloads/">Python 3.9+</a> with the packages <code>python-pptx</code>, <code>lxml</code> and <code>Pillow</code>. The installer checks for them and prints the command to run if one is missing.</p>
+  <p><strong>Before you start:</strong> these steps are for Option 2, the CLI. With <a href="#two-ways">Option 1</a> there is nothing to install. The steps below are typed into your computer&rsquo;s command-line <strong>Terminal</strong> (on macOS, open <em>Terminal</em> from Spotlight; on Windows, use Git Bash; Windows is not tested). If working at a terminal is unfamiliar, this is a good point to hand the link to your IT or instructional-design team, who can run these steps for you.</p>
+  <p><strong>Prerequisite:</strong> <a href="https://www.anthropic.com/claude-code">Claude Code</a>, the command-line tool (CLI) captioner is built for, must be installed — it provides the image-reading (vision) capability the workflow depends on. Captioner runs inside it, not as a standalone program. You also need <a href="https://www.python.org/downloads/">Python 3.9+</a> with the packages <code>python-pptx</code>, <code>lxml</code> and <code>Pillow</code>. The installer checks for them and prints the command to run if one is missing.</p>
 </div>
 
 <ol class="steps">
