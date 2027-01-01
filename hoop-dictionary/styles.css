@@ -385,6 +385,10 @@ figure.quarto-float-cov > figcaption, figure.quarto-float-era > figcaption, figu
 .hd-letter { scroll-margin-top: 5rem; }
 .hd-meta a, .hd-rule-jump a { display: inline-block; padding: .1rem .6rem; margin-right: .15rem; line-height: 1.6; border: 1px solid var(--hd-card-border); border-radius: 6px; background: var(--hd-card-bg); text-decoration: none; }
 .hd-meta a:hover, .hd-rule-jump a:hover { border-color: var(--hd-orange-stroke); }
+/* A new term's tile has its side's color on its edge, as its line in the Index does. */
+.hd-meta a:is(.hd-offense, .hd-defense, .hd-both) { padding-left: calc(.6rem + 3px); background: linear-gradient(var(--hd-orange) 0 50%, var(--hd-teal) 50% 100%) left / 4px 100% no-repeat, var(--hd-card-bg); }
+.hd-meta a.hd-offense { background: linear-gradient(var(--hd-orange) 0 100%) left / 4px 100% no-repeat, var(--hd-card-bg); }
+.hd-meta a.hd-defense { background: linear-gradient(var(--hd-teal) 0 100%) left / 4px 100% no-repeat, var(--hd-card-bg); }
 
 /* Frames of one action stand side by side on a computer: figures whose ids end -1, -2, -3 and follow each other. */
 @media (min-width: 768px) {
