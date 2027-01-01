@@ -1,43 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516.0 336.0" width="516.0" role="img" aria-label="A big dribbles from the elbow toward the wing. The guard on the wing comes to meet him and takes the ball out of his hands as they pass, just below him. The guard's defender, labeled trailing, is behind the guard on his path, and the big's body stands between that defender and the guard's dribble, which is already heading downhill toward the rim." class="hd-court-svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516.0 336.0" width="516.0" role="img" aria-label="A big dribbles from the elbow toward the wing. The guard on the wing comes to meet him and takes the ball out of his hands as they pass, just below him. The guard's defender, labeled trailing, is behind the guard on his path, and the big's body stands between that defender and the guard's dribble, which is already heading downhill toward the rim." class="hd-court-svg" font-family="Helvetica, Arial, sans-serif">
   <title>The dribble handoff: a pass and a screen in one motion</title>
   <defs><marker id="hd-arrow-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--hd-offense, #C97400)"/></marker><marker id="hd-arrow-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--hd-defense, #209CAD)"/></marker></defs>
-  <rect x="8.0" y="8.0" width="500.0" height="320.0" fill="var(--court-floor, #fdfdfd)" stroke="var(--court-line, #3d444d)" stroke-width="1.6"/>
-  <path d="M 38.0 328.0 L 38.0 186.02 A 237.5 237.5 0 0 1 478.0 186.02 L 478.0 328.0" stroke="var(--court-line, #3d444d)" fill="none" stroke-width="1.6"/>
-  <rect x="178.0" y="138.0" width="160.0" height="190.0" stroke="var(--court-line, #3d444d)" fill="none" stroke-width="1.6"/>
-  <path d="M 198.0 138.0 A 60.0 60.0 0 0 1 318.0 138.0" stroke="var(--court-line, #3d444d)" fill="none" stroke-width="1.6"/>
-  <path d="M 198.0 138.0 A 60.0 60.0 0 0 0 318.0 138.0" stroke="var(--court-line, #3d444d)" fill="none" stroke-width="1.1" stroke-dasharray="5 4"/>
-  <path d="M 218.0 275.5 A 40.0 40.0 0 0 1 298.0 275.5" stroke="var(--court-line, #3d444d)" fill="none" stroke-width="1.1"/>
-  <line x1="228.0" y1="288.0" x2="288.0" y2="288.0" stroke="var(--court-line, #3d444d)" stroke-width="2.6"/>
-  <circle cx="258.0" cy="275.5" r="7.5" stroke="var(--court-line, #3d444d)" fill="none" stroke-width="2"/>
+  <rect x="8.0" y="8.0" width="500.0" height="320.0" fill="var(--court-floor, #ffffff)" stroke="var(--court-line, #7d8894)" stroke-width="1.6"/>
+  <path d="M 38.0 328.0 L 38.0 186.02 A 237.5 237.5 0 0 1 478.0 186.02 L 478.0 328.0" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.6"/>
+  <rect x="178.0" y="138.0" width="160.0" height="190.0" stroke="var(--court-line, #7d8894)" fill="var(--court-paint, #f3efe6)" stroke-width="1.6"/>
+  <path d="M 198.0 138.0 A 60.0 60.0 0 0 1 318.0 138.0" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.6"/>
+  <path d="M 198.0 138.0 A 60.0 60.0 0 0 0 318.0 138.0" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <path d="M 218.0 275.5 A 40.0 40.0 0 0 1 298.0 275.5" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.1"/>
+  <line x1="228.0" y1="288.0" x2="288.0" y2="288.0" stroke="var(--court-line, #7d8894)" stroke-width="2.6"/>
+  <circle cx="258.0" cy="275.5" r="7.5" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="2"/>
   <path d="M 338.0,138.0 L 340.24,141.06 L 342.37,143.62 L 344.32,145.22 L 346.02,145.58 L 347.44,144.59 L 348.62,142.37 L 349.61,139.19 L 350.5,135.5 L 351.39,131.81 L 352.38,128.63 L 353.56,126.41 L 354.98,125.42 L 356.68,125.78 L 358.63,127.38 L 360.76,129.94 L 363.0,133.0 L 365.24,136.06 L 367.37,138.62 L 369.32,140.22 L 371.02,140.58 L 372.44,139.59 L 373.62,137.37 L 374.61,134.19 L 375.5,130.5 L 376.39,126.81 L 377.38,123.63 L 378.56,121.41 L 379.98,120.42 L 381.68,120.78 L 383.63,122.38 L 385.76,124.94 L 388.0,128.0 L 390.24,131.06 L 392.37,133.62 L 394.32,135.22 L 396.02,135.58 L 397.44,134.59 L 398.62,132.37 L 399.61,129.19 L 400.5,125.5 L 401.39,121.81 L 402.38,118.63 L 403.56,116.41 L 404.98,115.42 L 406.68,115.78 L 408.63,117.38 L 410.76,119.94 L 413.0,123.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.7"/>
   <line x1="458.0" y1="108.0" x2="413.0" y2="149.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
   <path d="M 413.0,149.0 L 408.06,147.87 L 403.37,147.19 L 399.17,147.35 L 395.6,148.61 L 392.71,151.06 L 390.46,154.61 L 388.68,158.99 L 387.17,163.83 L 385.65,168.67 L 383.88,173.06 L 381.62,176.61 L 378.73,179.05 L 375.16,180.31 L 370.96,180.48 L 366.28,179.8 L 361.33,178.67 L 356.39,177.53 L 351.71,176.86 L 347.51,177.02 L 343.94,178.28 L 341.05,180.73 L 338.79,184.27 L 337.01,188.66 L 335.5,193.5 L 333.99,198.34 L 332.21,202.73 L 329.95,206.27 L 327.06,208.72 L 323.49,209.98 L 319.29,210.14 L 314.61,209.47 L 309.67,208.33 L 304.72,207.2 L 300.04,206.52 L 295.84,206.69 L 292.27,207.95 L 289.38,210.39 L 287.12,213.94 L 285.35,218.33 L 283.83,223.17 L 282.32,228.01 L 280.54,232.39 L 278.29,235.94 L 275.4,238.39 L 271.83,239.65 L 267.63,239.81 L 262.94,239.13 L 258.0,238.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.7"/>
-  <circle cx="338.0" cy="138.0" r="15.0" fill="var(--court-floor, #fff)" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
-  <text x="338.0" y="138.0" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="600" fill="var(--hd-offense-ink, #A85F00)">5</text>
-  <circle cx="355.25" cy="120.75" r="6.2" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="0.8"/>
-  <circle cx="458.0" cy="108.0" r="15.0" fill="var(--court-floor, #fff)" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
-  <text x="458.0" y="108.0" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="600" fill="var(--hd-offense-ink, #A85F00)">2</text>
-  <circle cx="168.0" cy="53.0" r="15.0" fill="var(--court-floor, #fff)" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
-  <text x="168.0" y="53.0" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="600" fill="var(--hd-offense-ink, #A85F00)">1</text>
-  <circle cx="46.0" cy="288.0" r="15.0" fill="var(--court-floor, #fff)" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
-  <text x="46.0" y="288.0" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="600" fill="var(--hd-offense-ink, #A85F00)">3</text>
-  <circle cx="470.0" cy="288.0" r="15.0" fill="var(--court-floor, #fff)" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
-  <text x="470.0" y="288.0" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="600" fill="var(--hd-offense-ink, #A85F00)">4</text>
+  <circle cx="338.0" cy="138.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
+  <text x="338.0" y="138.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">5</text>
+  <circle cx="355.25" cy="120.75" r="6.2" fill="#10242b" stroke="#fff" stroke-width="0.8"/>
+  <circle cx="458.0" cy="108.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
+  <text x="458.0" y="108.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">2</text>
+  <circle cx="168.0" cy="53.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
+  <text x="168.0" y="53.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">1</text>
+  <circle cx="46.0" cy="288.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
+  <text x="46.0" y="288.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">3</text>
+  <circle cx="470.0" cy="288.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
+  <text x="470.0" y="288.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">4</text>
   <line x1="365.5" y1="193.5" x2="390.5" y2="218.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
   <line x1="365.5" y1="218.5" x2="390.5" y2="193.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="378.0" y="234.75" text-anchor="middle" font-size="13.0" fill="var(--hd-defense-ink, #14717F)">x5</text>
+  <text x="378.0" y="234.75" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x5</text>
   <line x1="475.5" y1="61.5" x2="500.5" y2="86.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
   <line x1="475.5" y1="86.5" x2="500.5" y2="61.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="488.0" y="55.0" text-anchor="middle" font-size="13.0" fill="var(--hd-defense-ink, #14717F)">x2</text>
+  <text x="488.0" y="55.0" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x2</text>
   <line x1="165.5" y1="75.5" x2="190.5" y2="100.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
   <line x1="165.5" y1="100.5" x2="190.5" y2="75.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="178.0" y="116.75" text-anchor="middle" font-size="13.0" fill="var(--hd-defense-ink, #14717F)">x1</text>
+  <text x="178.0" y="116.75" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x1</text>
   <line x1="65.5" y1="235.5" x2="90.5" y2="260.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
   <line x1="65.5" y1="260.5" x2="90.5" y2="235.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="78.0" y="276.75" text-anchor="middle" font-size="13.0" fill="var(--hd-defense-ink, #14717F)">x3</text>
+  <text x="78.0" y="276.75" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x3</text>
   <line x1="435.5" y1="235.5" x2="460.5" y2="260.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
   <line x1="435.5" y1="260.5" x2="460.5" y2="235.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="448.0" y="229.0" text-anchor="middle" font-size="13.0" fill="var(--hd-defense-ink, #14717F)">x4</text>
-  <text x="420.5" y="169.0" text-anchor="start" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)">handoff</text>
-  <text x="474.0" y="55.0" text-anchor="end" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)">trailing</text>
+  <text x="448.0" y="229.0" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x4</text>
+  <text x="420.5" y="169.0" text-anchor="start" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">handoff</text>
+  <text x="474.0" y="55.0" text-anchor="end" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">trailing</text>
 </svg>

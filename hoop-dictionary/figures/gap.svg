@@ -1,41 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516.0 356.0" width="516.0" role="img" aria-label="On the right, two attackers stand one spot apart, 2 at the slot and 3 on the wing, and the space between their defenders, x2 and x3, is labeled single gap. On the left, 4 at the slot has the ball and 5 is in the corner, with the wing between them empty. 4 dribbles down the left side, past his defender x4 on the sideline side, into the space between x4 and x5, labeled double gap: the nearest help, x5 in the corner, is a spot further away than a wing defender would be. 1 stands at the top, guarded by x1." class="hd-court-svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516.0 356.0" width="516.0" role="img" aria-label="On the right, two attackers stand one spot apart, 2 at the slot and 3 on the wing, and the space between their defenders, x2 and x3, is labeled single gap. On the left, 4 at the slot has the ball and 5 is in the corner, with the wing between them empty. 4 dribbles down the left side, past his defender x4 on the sideline side, into the space between x4 and x5, labeled double gap: the nearest help, x5 in the corner, is a spot further away than a wing defender would be. 1 stands at the top, guarded by x1." class="hd-court-svg" font-family="Helvetica, Arial, sans-serif">
   <title>Gap: the space between two attackers, single and double</title>
   <defs><marker id="hd-arrow-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--hd-offense, #C97400)"/></marker><marker id="hd-arrow-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--hd-defense, #209CAD)"/></marker></defs>
-  <rect x="8.0" y="8.0" width="500.0" height="340.0" fill="var(--court-floor, #fdfdfd)" stroke="var(--court-line, #3d444d)" stroke-width="1.6"/>
-  <path d="M 38.0 348.0 L 38.0 206.02 A 237.5 237.5 0 0 1 478.0 206.02 L 478.0 348.0" stroke="var(--court-line, #3d444d)" fill="none" stroke-width="1.6"/>
-  <rect x="178.0" y="158.0" width="160.0" height="190.0" stroke="var(--court-line, #3d444d)" fill="none" stroke-width="1.6"/>
-  <path d="M 198.0 158.0 A 60.0 60.0 0 0 1 318.0 158.0" stroke="var(--court-line, #3d444d)" fill="none" stroke-width="1.6"/>
-  <path d="M 198.0 158.0 A 60.0 60.0 0 0 0 318.0 158.0" stroke="var(--court-line, #3d444d)" fill="none" stroke-width="1.1" stroke-dasharray="5 4"/>
-  <path d="M 218.0 295.5 A 40.0 40.0 0 0 1 298.0 295.5" stroke="var(--court-line, #3d444d)" fill="none" stroke-width="1.1"/>
-  <line x1="228.0" y1="308.0" x2="288.0" y2="308.0" stroke="var(--court-line, #3d444d)" stroke-width="2.6"/>
-  <circle cx="258.0" cy="295.5" r="7.5" stroke="var(--court-line, #3d444d)" fill="none" stroke-width="2"/>
+  <rect x="8.0" y="8.0" width="500.0" height="340.0" fill="var(--court-floor, #ffffff)" stroke="var(--court-line, #7d8894)" stroke-width="1.6"/>
+  <path d="M 38.0 348.0 L 38.0 206.02 A 237.5 237.5 0 0 1 478.0 206.02 L 478.0 348.0" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.6"/>
+  <rect x="178.0" y="158.0" width="160.0" height="190.0" stroke="var(--court-line, #7d8894)" fill="var(--court-paint, #f3efe6)" stroke-width="1.6"/>
+  <path d="M 198.0 158.0 A 60.0 60.0 0 0 1 318.0 158.0" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.6"/>
+  <path d="M 198.0 158.0 A 60.0 60.0 0 0 0 318.0 158.0" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <path d="M 218.0 295.5 A 40.0 40.0 0 0 1 298.0 295.5" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.1"/>
+  <line x1="228.0" y1="308.0" x2="288.0" y2="308.0" stroke="var(--court-line, #7d8894)" stroke-width="2.6"/>
+  <circle cx="258.0" cy="295.5" r="7.5" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="2"/>
   <path d="M 168.0,73.0 L 163.75,75.03 L 160.01,77.22 L 157.19,79.7 L 155.58,82.56 L 155.27,85.83 L 156.18,89.47 L 158.0,93.41 L 160.33,97.5 L 162.66,101.59 L 164.49,105.53 L 165.39,109.17 L 165.09,112.44 L 163.48,115.3 L 160.66,117.78 L 156.91,119.97 L 152.67,122.0 L 148.42,124.03 L 144.68,126.22 L 141.86,128.7 L 140.24,131.56 L 139.94,134.83 L 140.84,138.47 L 142.67,142.41 L 145.0,146.5 L 147.33,150.59 L 149.16,154.53 L 150.06,158.17 L 149.76,161.44 L 148.14,164.3 L 145.32,166.78 L 141.58,168.97 L 137.33,171.0 L 133.09,173.03 L 129.34,175.22 L 126.52,177.7 L 124.91,180.56 L 124.61,183.83 L 125.51,187.47 L 127.34,191.41 L 129.67,195.5 L 132.0,199.59 L 133.82,203.53 L 134.73,207.17 L 134.42,210.44 L 132.81,213.3 L 129.99,215.78 L 126.25,217.97 L 122.0,220.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.7"/>
-  <circle cx="258.0" cy="53.0" r="15.0" fill="var(--court-floor, #fff)" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
-  <text x="258.0" y="53.0" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="600" fill="var(--hd-offense-ink, #A85F00)">1</text>
-  <circle cx="348.0" cy="73.0" r="15.0" fill="var(--court-floor, #fff)" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
-  <text x="348.0" y="73.0" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="600" fill="var(--hd-offense-ink, #A85F00)">2</text>
-  <circle cx="458.0" cy="148.0" r="15.0" fill="var(--court-floor, #fff)" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
-  <text x="458.0" y="148.0" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="600" fill="var(--hd-offense-ink, #A85F00)">3</text>
-  <circle cx="168.0" cy="73.0" r="15.0" fill="var(--court-floor, #fff)" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
-  <text x="168.0" y="73.0" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="600" fill="var(--hd-offense-ink, #A85F00)">4</text>
-  <circle cx="185.25" cy="55.75" r="6.2" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="0.8"/>
-  <circle cx="46.0" cy="308.0" r="15.0" fill="var(--court-floor, #fff)" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
-  <text x="46.0" y="308.0" text-anchor="middle" dominant-baseline="central" font-size="15.0" font-weight="600" fill="var(--hd-offense-ink, #A85F00)">5</text>
+  <circle cx="258.0" cy="53.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
+  <text x="258.0" y="53.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">1</text>
+  <circle cx="348.0" cy="73.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
+  <text x="348.0" y="73.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">2</text>
+  <circle cx="458.0" cy="148.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
+  <text x="458.0" y="148.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">3</text>
+  <circle cx="168.0" cy="73.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
+  <text x="168.0" y="73.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">4</text>
+  <circle cx="185.25" cy="55.75" r="6.2" fill="#10242b" stroke="#fff" stroke-width="0.8"/>
+  <circle cx="46.0" cy="308.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
+  <text x="46.0" y="308.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">5</text>
   <line x1="245.5" y1="75.5" x2="270.5" y2="100.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
   <line x1="245.5" y1="100.5" x2="270.5" y2="75.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="258.0" y="116.75" text-anchor="middle" font-size="13.0" fill="var(--hd-defense-ink, #14717F)">x1</text>
+  <text x="258.0" y="116.75" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x1</text>
   <line x1="325.5" y1="95.5" x2="350.5" y2="120.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
   <line x1="325.5" y1="120.5" x2="350.5" y2="95.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="338.0" y="136.75" text-anchor="middle" font-size="13.0" fill="var(--hd-defense-ink, #14717F)">x2</text>
+  <text x="338.0" y="136.75" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x2</text>
   <line x1="413.5" y1="157.0" x2="438.5" y2="182.0" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
   <line x1="413.5" y1="182.0" x2="438.5" y2="157.0" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="426.0" y="198.25" text-anchor="middle" font-size="13.0" fill="var(--hd-defense-ink, #14717F)">x3</text>
+  <text x="426.0" y="198.25" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x3</text>
   <line x1="175.5" y1="98.5" x2="200.5" y2="123.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
   <line x1="175.5" y1="123.5" x2="200.5" y2="98.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="188.0" y="139.75" text-anchor="middle" font-size="13.0" fill="var(--hd-defense-ink, #14717F)">x4</text>
+  <text x="188.0" y="139.75" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x4</text>
   <line x1="65.5" y1="255.5" x2="90.5" y2="280.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
   <line x1="65.5" y1="280.5" x2="90.5" y2="255.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="78.0" y="296.75" text-anchor="middle" font-size="13.0" fill="var(--hd-defense-ink, #14717F)">x5</text>
-  <text x="388.0" y="138.0" text-anchor="middle" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)">single gap</text>
-  <text x="88.0" y="180.5" text-anchor="middle" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)">double gap</text>
+  <text x="78.0" y="296.75" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x5</text>
+  <text x="388.0" y="138.0" text-anchor="middle" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">single gap</text>
+  <text x="88.0" y="180.5" text-anchor="middle" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">double gap</text>
 </svg>

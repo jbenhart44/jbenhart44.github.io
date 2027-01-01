@@ -21,34 +21,51 @@
   --hd-teal-ink: #14717F;
 
   --hd-rule: #e3e6ea;
-  --hd-card-bg: #fbfbfb;
-  --hd-card-border: #d9dde2;
+  --hd-card-bg: #ffffff;
+  --hd-card-border: #cfd6dc;
   --hd-offense: var(--hd-orange-stroke);
   --hd-offense-ink: var(--hd-orange-ink);
   --hd-defense: var(--hd-teal);
   --hd-defense-ink: var(--hd-teal-ink);
-  --hd-muted: #5b6672;
+  --hd-muted: #56616c;
   --hd-gap-bg: #fff6e8;
   --hd-gap-border: var(--hd-orange);
   --hd-link: var(--hd-teal-ink);
   --hd-link-hover: var(--hd-orange-ink);
+
+  --hd-ink: #10242b;                       /* the one dark ink on every bar, in both themes */
+  --hd-bar-both: linear-gradient(100deg, var(--hd-orange) 0 62%, var(--hd-teal) 62.2% 100%);
+  --hd-bar-neutral: #dfe5e9;               /* neither offense nor defense: an era, a player, a rule */
+  --hd-title: var(--hd-teal-ink);
+  --hd-number: var(--hd-orange-ink);
+  --hd-page: #ffffff;
+  --hd-tint-orange: #fff4e3;
+  --hd-tint-teal: #e9f6f8;
+  --hd-radius: 8px;
 }
 
 /* Dark mode. Quarto's toggle puts .quarto-dark on <body>; the light theme
    (cosmo) already paints the page white, so nothing here sets a background. */
 body.quarto-dark {
-  --hd-rule: #30363d;
-  --hd-card-bg: #161b22;
-  --hd-card-border: #30363d;
+  --hd-rule: #3d454d;
+  --hd-card-bg: #2a2f34;
+  --hd-card-border: #48525b;
   --hd-offense: var(--hd-orange);
   --hd-offense-ink: var(--hd-orange);
   --hd-defense: var(--hd-teal);
   --hd-defense-ink: #4fc1d1;
-  --hd-muted: #9aa5b1;
+  --hd-muted: #a9b4be;
   --hd-gap-bg: #2b2114;
   --hd-gap-border: var(--hd-orange);
   --hd-link: #4fc1d1;
   --hd-link-hover: var(--hd-orange);
+
+  --hd-bar-neutral: #b3bec7;
+  --hd-title: #4fc1d1;
+  --hd-number: var(--hd-orange);
+  --hd-page: #222222;
+  --hd-tint-orange: #3a2c17;
+  --hd-tint-teal: #17343a;
 }
 
 /* ---- Site chrome: orange rule under the navbar, teal links ---- */
@@ -59,13 +76,12 @@ a:hover, .quarto-xref:hover { color: var(--hd-link-hover); }
 .navbar .navbar-brand { color: var(--hd-teal-ink); font-weight: 700; }
 .navbar .nav-link.active { color: var(--hd-orange-ink); }
 
-/* The navbar links as tiles that light up on hover, after Dr. Kay's course page
-   (mgkay.github.io/ise754, .topic-jump). Jake, 2026-11-12, WEB-60. The accent is
+/* The navbar links as tiles that light up on hover. Jake, 2026-11-12, WEB-60. The accent is
    this site's orange, as for every link hover here; the current page stays lit. */
 .navbar .navbar-nav { gap: .45rem; }
 .navbar .navbar-nav .nav-link {
   padding: .38rem .7rem; border: 1px solid #e5e7eb; border-radius: 6px;
-  background: #fff; color: #111827; font-size: .85rem; font-weight: 500; line-height: 1.2;
+  background: #fff; color: #111827; font-size: .85rem; font-weight: 400; line-height: 1.2;
 }
 .navbar .navbar-nav .nav-link:hover,
 .navbar .navbar-nav .nav-link:focus-visible,
@@ -76,7 +92,7 @@ body.quarto-dark .navbar .navbar-nav .nav-link:focus-visible,
 body.quarto-dark .navbar .navbar-nav .nav-link.active { border-color: var(--hd-orange); color: var(--hd-orange); }
 @media (max-width: 1199.98px) { .navbar .navbar-nav .nav-link { display: inline-block; margin: 2px 0; } }
 
-/* The home page as a landing page, after Dr. Kay's (mgkay.github.io/ise754): no sidebar, no
+/* The home page as a landing page: no sidebar, no
    top-bar links, the title over a rule, one row of tiles to everything else, then the Motivation
    (Jake, 2026-11-12). The brand, search and dark-mode switch stay in the bar. */
 body.hd-landing .navbar .navbar-collapse .navbar-nav,
@@ -85,34 +101,23 @@ body.hd-landing #title-block-header { border-bottom: 3px solid var(--hd-orange);
 .hd-jump p { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 1.2rem; }
 .hd-jump a {
   display: inline-block; padding: .38rem .7rem; border: 1px solid #e5e7eb; border-radius: 6px;
-  background: #fff; color: #111827; font-size: .85rem; font-weight: 500; line-height: 1.2; text-decoration: none;
+  background: #fff; color: #111827; font-size: .85rem; font-weight: 400; line-height: 1.2; text-decoration: none;
 }
 .hd-jump a:hover, .hd-jump a:focus-visible { border-color: var(--hd-orange-stroke); color: var(--hd-orange-ink); }
 body.quarto-dark .hd-jump a { background: transparent; border-color: var(--hd-rule); color: #e6edf3; }
 body.quarto-dark .hd-jump a:hover, body.quarto-dark .hd-jump a:focus-visible { border-color: var(--hd-orange); color: var(--hd-orange); }
 
 /* The home page's Motivation, Jake's own words (after the Shot Maps home, WEX-12). */
-.hd-motivation { max-width: 760px; margin: 0 0 1.4rem; }
+.hd-motivation { margin: 0 0 1.4rem; }
 .hd-motivation h2 { border-bottom: none; margin: 0 0 .4rem; }
 
 .sidebar-navigation .sidebar-item .sidebar-item-text.active,
 .sidebar-navigation .sidebar-item-container .active { color: var(--hd-orange-ink); font-weight: 600; }
 
-h1.title, .quarto-title .title { color: var(--hd-teal-ink); }
+h1.title, .quarto-title .title { color: var(--hd-title); }
+#title-block-header.quarto-title-block { margin-bottom: 1.1rem !important; }   /* a page with no block under its title ran straight into its first words */
 h2 { border-bottom: 1px solid var(--hd-rule); padding-bottom: 0.2rem; }
-h2 .header-section-number { color: var(--hd-orange-ink); }
-
-/* ---- The metadata header: new terms, diagram count ---- */
-.hd-meta {
-  border-left: 3px solid var(--hd-rule);
-  padding: 0.1rem 0 0.1rem 0.9rem;
-  margin: 1.2rem 0 1.8rem 0;
-  font-size: 0.9rem;
-  color: var(--hd-muted);
-}
-
-.hd-meta p { margin: 0.2rem 0; }
-.hd-meta strong { color: inherit; font-weight: 600; }
+h2 .header-section-number { color: var(--hd-number); opacity: 1; }
 
 /* ---- Epigraph ---- */
 .hd-epigraph {
@@ -122,39 +127,6 @@ h2 .header-section-number { color: var(--hd-orange-ink); }
   padding-left: 0.9rem;
   border-left: 2px solid var(--hd-rule);
 }
-
-/* ---- Action / Coverage cards ---- */
-/* Quarto wraps a custom float in a <figure>, and a figure centers its contents. That is
-   right for a diagram and wrong for a card, which is a definition list of prose: centered
-   slots are hard to scan and hard to read at width. Left-align the card itself; the
-   caption under it keeps the float's own styling. */
-figure.quarto-float div.hd-card,
-figure.quarto-float div.hd-era,
-figure.quarto-float div.hd-star { text-align: left; }
-
-div.hd-card {
-  background: var(--hd-card-bg);
-  border: 1px solid var(--hd-card-border);
-  border-left: 4px solid var(--hd-orange);
-  border-radius: 6px;
-  padding: 1rem 1.1rem 0.6rem 1.1rem;
-  margin: 1.5rem 0;
-}
-
-/* A coverage card carries the defense's color on its edge. */
-div[id^="cov-"] div.hd-card { border-left-color: var(--hd-teal); }
-
-div.hd-card > p:first-child { margin-top: 0; }
-
-div.hd-card dl { margin-bottom: 0.4rem; }
-div.hd-card dt {
-  font-weight: 600;
-  font-variant: small-caps;
-  letter-spacing: 0.02em;
-  color: var(--hd-muted);
-  margin-top: 0.55rem;
-}
-div.hd-card dd { margin-left: 0; margin-bottom: 0; }
 
 /* A changed line inside a card, so a counter reads as a diff of the base
    action the way Model 2 reads as a diff of Model 1. */
@@ -188,41 +160,6 @@ div.hd-card dd { margin-left: 0; margin-bottom: 0; }
   display: inline-block;
 }
 
-/* ---- Term entries in the reference section ---- */
-.hd-term {
-  border-top: 1px solid var(--hd-rule);
-  padding-top: 1rem;
-  margin-top: 1.6rem;
-}
-.hd-term h3 { margin-bottom: 0.2rem; }
-
-/* The inline picture on a Reference entry. Small on purpose: it is there so a reader who
-   looked a word up can see the shape without leaving the page, not to replace the lecture's
-   full-size figure and its caption. */
-.hd-term-figure {
-  display: block;
-  max-width: 320px;
-  width: 100%;
-  margin: 0.5rem 0 0.7rem;
-  background: var(--hd-white);
-  border: 1px solid var(--hd-rule);
-  border-radius: 5px;
-}
-
-@media (max-width: 600px) {
-  .hd-term-figure { max-width: 100%; }
-}
-.hd-aka {
-  font-size: 0.88rem;
-  color: var(--hd-muted);
-  margin-top: -0.1rem;
-}
-.hd-term-meta {
-  font-size: 0.85rem;
-  color: var(--hd-muted);
-  margin-top: 0.5rem;
-}
-
 /* ---- Court diagrams ---- */
 figure svg, .hd-court svg {
   max-width: 100%;
@@ -248,44 +185,6 @@ figure:has(.hd-court) img, img.hd-court {
   border-radius: 6px;
 }
 
-/* ---- Phase index tables ---- */
-table.hd-index { font-size: 0.93rem; }
-table.hd-index td:first-child { white-space: nowrap; font-weight: 600; }
-/* The Index's A to Z table is 21 px wider than an iPhone (436 px page at 390; WEB-01). On phones it scrolls inside
-   its own box instead of moving the whole page. Narrow selector on purpose: the lookup page's table shares the
-   caption-top class and must not change (council coa_2026-11-12_mobile-public-sites, build item 1). */
-@media (max-width: 600px) {
-  #a-to-z > table, table.hd-index { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-}
-/* The five-league rules table (reference/rules-comparison) is wider than any page: it scrolls in its own box. */
-.hd-wide { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-/* A long citation may wrap below wide-desktop width; on one line it pushed rules-nba to 816 px at 390 (WEB-01),
-   and the revision review found it still 35 px over at 1001 px with a 1000 px breakpoint; clean from 1100. */
-@media (max-width: 1200px) { .hd-cite { white-space: normal; } }
-
-/* ---- Chapter 1: era and star cards ----
-   An era card is a card with a teal rule rather than an orange one, because an era is not
-   an offensive action; a star card is a list of counted honors. Neither carries a figure,
-   so both are floats without an image. */
-div.hd-era, div.hd-star {
-  background: var(--hd-card-bg);
-  border: 1px solid var(--hd-card-border);
-  border-left: 4px solid var(--hd-defense);
-  border-radius: 6px;
-  padding: 1rem 1.1rem 0.6rem 1.1rem;
-  margin: 1.5rem 0;
-}
-div.hd-era > p:first-child, div.hd-star > p:first-child { margin-top: 0; }
-div.hd-era dl, div.hd-star dl { margin-bottom: 0.4rem; }
-div.hd-era dt, div.hd-star dt {
-  font-weight: 600;
-  font-variant: small-caps;
-  letter-spacing: 0.02em;
-  color: var(--hd-muted);
-  margin-top: 0.55rem;
-}
-div.hd-era dd, div.hd-star dd { margin-left: 0; margin-bottom: 0; }
-
 /* A sentence that is the site's judgment rather than a sourced claim. It has to look
    different from the sentences around it, because everything else on a star card is a
    counted honor with a source behind it. */
@@ -307,30 +206,275 @@ div.hd-era dd, div.hd-star dd { margin-left: 0; margin-bottom: 0; }
 }
 .hd-single-publisher::before { content: "\00a0"; }
 
-/* The front door is the lookup (owner decision 7, 2026-09-24). The box sticks to the top
-   of the page while the table scrolls under it, so a second word needs no scroll back. */
-.hd-lookup-box {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: var(--bs-body-bg);
-  padding: 0.6rem 0 0.2rem;
+/* =====================================================================================================
+   One idea: every term is a card. Its name sits on a bar in its side's color, orange for offense, teal for
+   defense, both for both, gray for neither; the court is under the bar; the words come with it. The same card
+   is a tile on the home page and in the search, an entry on a topic page, and an action in a lecture.
+   ===================================================================================================== */
+
+/* ---- The page's own font, from this site (theme.scss turns the themes' outside request off) ---- */
+@font-face { font-family: "Source Sans 3"; font-weight: 300 700; font-style: normal; font-display: swap; src: url("assets/fonts/source-sans-3.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 400; font-style: italic; font-display: swap; src: url("assets/fonts/source-sans-3-italic.woff2") format("woff2"); }
+
+/* ---- Text and bars a reader could not read in one theme or the other ---- */
+#TOC .header-section-number { color: var(--hd-muted); }
+figcaption, .figure-caption, caption, .table caption, .quarto-float-caption, .subtitle, .nav-page-text,
+.quarto-page-breadcrumbs li, .quarto-page-breadcrumbs a, .nav-footer, .nav-footer p, blockquote, blockquote p { color: var(--hd-muted) !important; }
+body.quarto-dark #quarto-header, body.quarto-dark .navbar { background: var(--hd-page) !important; }
+body.quarto-dark .navbar .navbar-brand, body.quarto-dark .navbar .navbar-title, body.quarto-dark .navbar .navbar-toggler,
+body.quarto-dark .navbar .quarto-navbar-tools a, body.quarto-dark .navbar .aa-DetachedSearchButtonIcon svg { color: #4fc1d1 !important; }
+body.quarto-dark .navbar .aa-DetachedSearchButtonIcon svg { fill: #4fc1d1; }
+body.quarto-dark .sidebar-navigation .sidebar-item .sidebar-item-text.active,
+body.quarto-dark .sidebar-navigation .sidebar-item-container .active,
+body.quarto-dark .sidebar-navigation .active .menu-text { color: var(--hd-orange) !important; }
+.sidebar nav[role=doc-toc] ul > li > a.active, .sidebar nav[role=doc-toc] ul > li > a.active .header-section-number,
+.sidebar nav[role=doc-toc] ul > li > a:hover { color: var(--hd-title) !important; border-color: var(--hd-title) !important; }
+body.quarto-dark .breadcrumb { background: none !important; padding: 0; }
+body.quarto-dark p code, body.quarto-dark code:not(.sourceCode) { color: #f0b7c6 !important; }
+.quarto-page-breadcrumbs a { padding: 4px 0; }
+/* On a phone a lecture's own crumb repeats the title just below it and took the header to three lines. */
+@media (max-width: 767.98px) { .quarto-secondary-nav .breadcrumb-item:nth-child(n+3):last-child { display: none; } }
+table td { font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { sup { font-size: .8em; } }
+
+/* ---- The card ---- */
+.hd-term, #hd-lookup tbody tr, .hd-wide tbody tr, figure.quarto-float-act, figure.quarto-float-cov,
+figure.quarto-float-era, figure.quarto-float-star {
+  background: var(--hd-card-bg); border: 1px solid var(--hd-card-border); border-radius: var(--hd-radius); overflow: hidden;
 }
-#hd-lookup-q {
-  width: 100%;
-  font-size: 1.15rem;
-  padding: 0.55rem 0.8rem;
-  border: 2px solid var(--hd-teal);
-  border-radius: 6px;
-  background: var(--bs-body-bg);
-  color: var(--bs-body-color);
+.hd-name, .hd-term > h3, #hd-lookup tbody td:first-child, .hd-wide tbody td:first-child, figure.quarto-float-act > figcaption,
+figure.quarto-float-cov > figcaption, figure.quarto-float-era > figcaption, figure.quarto-float-star > figcaption {
+  background: var(--bar, var(--hd-bar-neutral)) !important; color: var(--hd-ink) !important; font-weight: 700; opacity: 1;
 }
-#hd-lookup-q:focus { outline: none; border-color: var(--hd-orange); }
-.hd-lookup-count {
-  font-size: 0.85rem;
-  color: var(--hd-muted);
-  margin: 0.3rem 0 0;
-  min-height: 1.2em;
+.hd-offense, figure.quarto-float-act { --bar: var(--hd-orange); --other: var(--hd-teal); --tint: var(--hd-tint-teal); }
+.hd-defense, figure.quarto-float-cov { --bar: var(--hd-teal); --other: var(--hd-orange); --tint: var(--hd-tint-orange); }
+.hd-both { --bar: var(--hd-bar-both); --other: var(--hd-card-border); --tint: transparent; }
+
+/* What beats it wears the other side's color: the defense's answer is teal on an orange card, the offense's is orange on
+   a teal one. In a lecture's card that is the last slot, "Beaten by". */
+.hd-beats { border-left: 4px solid var(--other); background: var(--tint); border-radius: 0 6px 6px 0; padding: .5rem .8rem; margin: .2rem 0 .7rem; }
+.hd-beats > p:last-child { margin: 0; }
+
+/* ---- Home: the Motivation, and beside it the search box and one whole entry ---- */
+.hd-home { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 2.6rem; align-items: start; }
+.hd-home .hd-motivation { margin: 0; }
+.hd-home .hd-term { margin: .9rem 0 0; }
+.hd-home .hd-term > h3 a { color: inherit; font-weight: inherit; text-decoration: none; }
+.hd-home .hd-term > h3 a:hover { text-decoration: underline; }
+@media (min-width: 992px) {
+  body.hd-landing main.content { grid-column: screen-start-inset / screen-end-inset !important; width: 100%; max-width: 1120px; margin-inline: auto; }
 }
-#hd-lookup table td:first-child { min-width: 9rem; }
-#hd-lookup table td:last-child { white-space: nowrap; }
+@media (max-width: 991.98px) { .hd-home { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; } }
+
+/* ---- The search box, here and on the home page ---- */
+.hd-lookup-box { position: sticky; top: 0; z-index: 5; background: var(--bs-body-bg); padding: .6rem 0 .5rem; }
+/* The header slides back when a reader scrolls up; the box then stops under it, not behind it. Its height is set by the
+   page script (_nav_active.html), because a phone's header is one line or two. */
+#quarto-header.headroom--pinned ~ #quarto-content .hd-lookup-box { top: var(--hd-header, 104px); }
+/* Once a word is typed on the home page, the sample card steps aside: it read as the answer. */
+.hd-find:has(input:not(:placeholder-shown)) ~ .hd-home-card { display: none; }
+#hd-lookup-q, .hd-find input {
+  width: 100%; font-size: 1.1rem; padding: .55rem .8rem; border: 2px solid var(--hd-teal); border-radius: 6px;
+  background: var(--bs-body-bg); color: var(--bs-body-color);
+}
+#hd-lookup-q::placeholder, .hd-find input::placeholder { color: var(--hd-muted); opacity: 1; }
+#hd-lookup-q:focus, .hd-find input:focus { outline: 2px solid var(--hd-orange); outline-offset: 1px; }
+.hd-lookup-count { font-size: .88rem; color: var(--hd-muted); min-height: 1.2em; }
+
+/* ---- The term search. Its table is drawn as cards; the page's own script names each row's side ---- */
+.hd-narrow { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin: 0 0 .9rem; }
+.hd-narrow button, .hd-narrow select {
+  min-height: 34px; padding: .25rem .8rem; border: 1px solid var(--hd-card-border); border-radius: 6px;
+  background: var(--bs-body-bg); color: var(--bs-body-color); font-size: .9rem;
+}
+.hd-narrow button:hover, .hd-narrow select:hover { border-color: var(--hd-orange-stroke); }
+.hd-narrow button[data-side=offense] { border-bottom: 3px solid var(--hd-orange); }   /* and so what each color means */
+.hd-narrow button[data-side=defense] { border-bottom: 3px solid var(--hd-teal); }
+.hd-narrow button[aria-pressed=true] { background: var(--hd-orange); border-color: var(--hd-orange); color: var(--hd-ink); font-weight: 600; }
+.hd-narrow button[aria-pressed=true][data-side=defense] { background: var(--hd-teal); border-color: var(--hd-teal); }
+.hd-narrow .hd-lookup-count { margin: 0 0 0 auto; }
+#hd-lookup table { display: block; width: 100%; border: 0; margin: 0 0 1rem; }
+#hd-lookup caption, #hd-lookup thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#hd-lookup tbody { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; border: 0; }
+#hd-lookup tbody tr { display: flex; flex-direction: column; position: relative; }
+#hd-lookup tbody tr[style*="none"] { display: none !important; }
+#hd-lookup tbody tr:hover, #hd-lookup tbody tr:focus-within { box-shadow: 0 2px 10px rgba(16, 36, 43, .28); }
+#hd-lookup tbody td { display: block; border: 0; padding: .45rem .6rem; min-width: 0; white-space: normal; background: none; box-shadow: none; text-align: left; }
+#hd-lookup tbody td:first-child { padding: .3rem .6rem; font-size: .92rem; line-height: 1.25; }
+#hd-lookup td:first-child a { color: inherit; font-weight: 700; text-decoration: none; }
+#hd-lookup td:first-child a::after { content: ""; position: absolute; inset: 0; z-index: 1; }   /* the whole card opens the entry */
+#hd-lookup td:first-child em { font-weight: 400; }
+#hd-lookup td:nth-child(3) a { position: relative; z-index: 2; display: inline-block; min-width: 24px; min-height: 24px; text-align: center; }
+#hd-lookup td:nth-child(4) { padding: 0; }
+#hd-lookup td:nth-child(4):empty { display: none; }
+#hd-lookup .hd-term-figure { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #fff; }
+/* nothing typed: name and court; a term with no court shows its meaning in the court's place */
+#hd-lookup:not(.hd-typed) :is(td:first-child em, td:nth-child(3), td:nth-child(5), .hd-haspic td:nth-child(2)) { display: none; }
+#hd-lookup:not(.hd-typed) td:nth-child(2) { font-size: .85rem; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; padding-bottom: 0; margin-bottom: .5rem; }
+/* something typed: the whole card */
+#hd-lookup.hd-typed tbody { grid-template-columns: minmax(0, 1fr); }
+#hd-lookup.hd-typed tbody tr { display: grid; grid-template-columns: clamp(250px, 46%, 330px) minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; }
+#hd-lookup.hd-typed tbody tr:not(.hd-haspic) { grid-template-columns: 0 minmax(0, 1fr) auto; }
+#hd-lookup.hd-typed td:first-child { grid-column: 1 / -1; font-size: 1.1rem; padding: .35rem .9rem; }
+#hd-lookup.hd-typed td:nth-child(4) { grid-column: 1; grid-row: 2 / 4; }
+#hd-lookup.hd-typed td:nth-child(2) { grid-column: 2 / 4; grid-row: 2; padding: .6rem .9rem .2rem; }
+#hd-lookup.hd-typed td:nth-child(5) { grid-column: 2; grid-row: 3; padding: .2rem .9rem .6rem; font-size: .9rem; }
+#hd-lookup.hd-typed td:nth-child(3) { grid-column: 3; grid-row: 3; padding: .2rem .9rem .6rem; font-size: .9rem; }
+#hd-lookup.hd-typed tr:not(.hd-rules) td:nth-child(3)::before { content: "Taught in "; color: var(--hd-muted); }
+@media (max-width: 1100px) { #hd-lookup tbody { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  #hd-lookup-q, .hd-find input { font-size: 1rem; }
+  #hd-lookup tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+  .hd-narrow select { flex: 1 1 0; min-width: 0; }
+  .hd-narrow .hd-lookup-count { flex-basis: 100%; }
+  /* every match shows its court full width: at 112 px its labels could not be read (phone review, 2027-01-01) */
+  #hd-lookup.hd-typed tbody tr, #hd-lookup.hd-typed tbody tr:not(.hd-haspic) { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: none; }
+  #hd-lookup.hd-typed td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; padding: .5rem .8rem; line-height: 1.4; }
+  #hd-lookup.hd-typed td:nth-child(4) { grid-column: 1 / -1; grid-row: 3; }
+  #hd-lookup.hd-typed td:nth-child(5) { grid-column: 1; grid-row: 4; padding: .3rem .8rem .4rem; }
+  #hd-lookup.hd-typed td:nth-child(3) { grid-column: 2; grid-row: 4; padding: .3rem .8rem .4rem; }
+}
+
+/* ---- An entry on a topic page ---- */
+.hd-term { padding: 0 1rem .8rem; margin: 1.3rem 0; scroll-margin-top: 5rem; }
+.hd-term > h3 { margin: 0 -1rem .8rem; padding: .4rem 1rem; font-size: 1.2rem; line-height: 1.3; }
+.hd-term > h3 .anchorjs-link { color: inherit; }
+.hd-term:target { outline: 3px solid var(--hd-link); outline-offset: 2px; }   /* the entry a link opened */
+.hd-term:target::before { content: none; }   /* Quarto's own spacer there would take the grid's first row; scroll-margin does its job */
+.hd-term > p { margin-bottom: .6rem; }
+.hd-aka { font-size: .9rem; color: var(--hd-muted); }
+.hd-term-meta { font-size: .88rem; color: var(--hd-muted); }
+.hd-term .hd-term-figure { display: block; width: 100%; margin: .2rem 0; background: var(--hd-white); }
+.hd-term > p:last-child { border-top: 1px solid var(--hd-rule); padding-top: .5rem; margin: .4rem 0 0; }
+@media (min-width: 768px) {
+  .hd-term:not(.hd-home-card):has(.hd-term-figure) { display: grid; grid-template-columns: clamp(300px, 48%, 330px) minmax(0, 1fr); column-gap: 1.1rem; align-items: start; grid-auto-rows: min-content; }
+  .hd-term:not(.hd-home-card):has(.hd-term-figure) > * { grid-column: 2; }
+  .hd-term:not(.hd-home-card):has(.hd-term-figure) > :has(.hd-term-figure) { grid-column: 1; grid-row: 2 / span 9; margin: 0; }
+  .hd-term:not(.hd-home-card):has(.hd-term-figure) > h3, .hd-term:not(.hd-home-card):has(.hd-term-figure) > p:last-child { grid-column: 1 / -1; }
+  .hd-term:not(.hd-home-card):has(.hd-term-figure) > h3 { grid-row: 1; }
+}
+
+/* On a phone the court runs to the card's edges, so its labels are as large as they were before the card. */
+@media (max-width: 767.98px) {
+  .hd-term .hd-term-figure { width: calc(100% + 1.6rem); max-width: none; margin-inline: -.8rem; }
+}
+
+/* ---- The Index: topics, then every name a term is heard by ---- */
+.hd-topics ul { display: grid; gap: .6rem; padding: 0; list-style: none; }
+.hd-topics li { border: 1px solid var(--hd-card-border); border-radius: var(--hd-radius); background: var(--hd-card-bg); padding: .55rem .9rem; font-size: .95rem; line-height: 1.45; }
+.hd-topics li a { display: block; font-weight: 600; font-size: 1.05rem; }
+@media (min-width: 640px) { .hd-topics ul { grid-template-columns: 1fr 1fr; } }
+.hd-az { columns: 10.5rem; column-gap: 1.4rem; }
+.hd-az > p { margin: .7rem 0 .2rem; break-after: avoid; }
+.hd-az > p:first-child { margin-top: 0; }
+.hd-letter { font-weight: 700; font-size: 1.15rem; color: var(--hd-title); }
+.hd-az ul { list-style: none; padding: 0; margin: 0; }
+.hd-az li { break-inside: avoid; margin: 0 0 3px; line-height: 1.3; }
+.hd-az li > span { display: flex; gap: .5rem; align-items: baseline; justify-content: space-between; padding: 2px 0 2px .6rem; background: var(--bar) left / 4px 100% no-repeat; color: var(--hd-muted); }
+.hd-az .hd-both { --bar: linear-gradient(var(--hd-orange) 0 50%, var(--hd-teal) 50% 100%); }
+.hd-az .hd-offense { --bar: linear-gradient(var(--hd-orange) 0 100%); }
+.hd-az .hd-defense { --bar: linear-gradient(var(--hd-teal) 0 100%); }
+.hd-az a { display: inline-block; min-height: 24px; text-decoration: none; }
+.hd-az a:hover { text-decoration: underline; }
+.hd-az li a:is([href*="lectures/"], [href*="rules-comparison"]) { font-size: .85rem; color: var(--hd-muted); min-width: 24px; text-align: right; }
+
+/* ---- A lecture: the block under the title, the cards, the next lecture ---- */
+.hd-meta { margin: 1.1rem 0 1.6rem; font-size: .92rem; color: var(--hd-muted); }
+.hd-meta p { margin: 0; line-height: 2.2; }
+.hd-rule-jump p { line-height: 2.2; }
+.hd-letter { scroll-margin-top: 5rem; }
+.hd-meta a, .hd-rule-jump a { display: inline-block; padding: .1rem .6rem; margin-right: .15rem; line-height: 1.6; border: 1px solid var(--hd-card-border); border-radius: 6px; background: var(--hd-card-bg); text-decoration: none; }
+.hd-meta a:hover, .hd-rule-jump a:hover { border-color: var(--hd-orange-stroke); }
+
+/* Frames of one action stand side by side on a computer: figures whose ids end -1, -2, -3 and follow each other. */
+@media (min-width: 768px) {
+  .hd-court[id$="-1"]:has(+ .hd-court[id$="-2"]), .hd-court[id$="-1"] + .hd-court[id$="-2"], .hd-court[id$="-2"] + .hd-court[id$="-3"] { display: inline-block; width: 49%; vertical-align: top; }
+  .hd-court[id$="-1"]:has(+ .hd-court[id$="-2"]) { margin-right: 1%; }
+}
+
+/* Quarto makes each card a figure whose caption comes last. tools/cards.lua sets the caption's name apart from its
+   line; here the caption moves to the top and becomes the bar. */
+figure.quarto-float-act, figure.quarto-float-cov, figure.quarto-float-era, figure.quarto-float-star { display: flex; flex-direction: column; margin: 1.6rem 0; text-align: left; }
+figure.quarto-float-act > figcaption, figure.quarto-float-cov > figcaption, figure.quarto-float-era > figcaption, figure.quarto-float-star > figcaption {
+  order: -1; margin: 0; padding: .5rem 1.1rem; text-align: left; font-size: 1.15rem; line-height: 1.35;
+}
+.hd-card-colon { display: none; }
+.hd-card-line { display: block; font-size: .95rem; font-weight: 400; }
+.hd-card-line::first-letter { text-transform: uppercase; }
+:is(div.hd-card, div.hd-era, div.hd-star) { text-align: left; }
+:is(div.hd-card, div.hd-era, div.hd-star) > p { margin: 0; padding: .6rem 1.1rem; }
+:is(div.hd-card, div.hd-era, div.hd-star) dl { display: grid; grid-template-columns: 8.4rem minmax(0, 1fr); gap: 0; margin: 0; }
+:is(div.hd-card, div.hd-era, div.hd-star) :is(dt, dd) { margin: 0; padding: .55rem 1.1rem; border-top: 1px solid var(--hd-rule); }
+:is(div.hd-card, div.hd-era, div.hd-star) :is(dt, dd):first-of-type { border-top: 0; }
+:is(div.hd-card, div.hd-era, div.hd-star) dt { padding-right: 0; font-weight: 600; color: var(--hd-muted); line-height: inherit; }
+div.hd-card :is(dt, dd):last-of-type { background: var(--tint); }
+div.hd-card dt:last-of-type { box-shadow: inset 4px 0 0 var(--other); }
+:is(div.hd-card, div.hd-era, div.hd-star) dd > p:last-child { margin: 0; }
+@media (max-width: 600px) {
+  :is(div.hd-card, div.hd-era, div.hd-star) dl { grid-template-columns: minmax(0, 1fr); }
+  :is(div.hd-card, div.hd-era, div.hd-star) dt { padding: .55rem .9rem 0; }
+  :is(div.hd-card, div.hd-era, div.hd-star) dd { padding: 0 .9rem .55rem; border-top: 0; }
+  div.hd-card dd:last-of-type { box-shadow: inset 4px 0 0 var(--other); }
+}
+.page-navigation { gap: .8rem; }
+.page-navigation .nav-page { flex: 1; min-width: 0; }
+.page-navigation .pagination-link { white-space: normal; max-width: 100%; }
+.page-navigation .nav-page a { display: flex; align-items: center; gap: .3rem; height: 100%; min-height: 44px; padding: .6rem .8rem; border: 1px solid var(--hd-card-border); border-radius: 6px; }
+.page-navigation .nav-page-next a { justify-content: flex-end; }
+.page-navigation .nav-page a:hover { border-color: var(--hd-orange-stroke); }
+
+/* ---- Pointing at a term in a lecture opens its card (_nav_active.html) ---- */
+.tippy-box[data-theme~=hd] { background: var(--hd-card-bg); color: var(--bs-body-color); border: 1px solid var(--hd-card-border); border-radius: var(--hd-radius); box-shadow: 0 4px 18px rgba(16, 36, 43, .3); overflow: hidden; }
+.tippy-box[data-theme~=hd] .tippy-content { padding: 0; }
+.hd-peek { width: 330px; font-size: .92rem; line-height: 1.4; }
+.hd-peek .hd-name { padding: .35rem .8rem; font-size: 1rem; }
+.hd-peek p { margin: 0; padding: .55rem .8rem; }
+.hd-peek img { display: block; width: 100%; max-height: 300px; object-fit: contain; background: #fff; }
+
+/* ---- Tables ---- */
+table.hd-index { font-size: .95rem; }
+table.hd-index td:first-child { font-weight: 600; }
+@media (max-width: 600px) { table.hd-index { display: block; overflow-x: auto; } }
+table.hd-chapters td:first-child { width: 34%; font-weight: 600; }
+table.hd-chapters td { line-height: 1.75; }
+@media (max-width: 600px) {
+  table.hd-chapters :is(tbody, tr, td) { display: block; width: auto !important; border: 0; }
+  table.hd-chapters thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table.hd-chapters td { padding: 0 0 .5rem; }
+}
+/* Offense and Defense: a lecture a row, with a court from it */
+table.hd-lectures, table.hd-lectures tbody { display: block; border: 0; }
+table.hd-lectures thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+table.hd-lectures caption { display: block; text-align: left; }
+table.hd-lectures tbody tr { display: grid; grid-template-columns: 170px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 1rem; padding: .8rem 0; border-top: 1px solid var(--hd-rule); }
+table.hd-lectures tbody td { display: block; border: 0; padding: 0; background: none; box-shadow: none; grid-column: 2; }
+table.hd-lectures tbody td:first-child { font-size: 1.1rem; font-weight: 600; }
+table.hd-lectures tbody td:nth-child(3) { grid-column: 1; grid-row: 1 / 3; }
+table.hd-lectures tbody tr:not(:has(img)) td { grid-column: 1 / -1; }
+table.hd-lectures tbody tr:not(:has(img)) td:nth-child(3) { display: none; }
+table.hd-lectures img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #fff; border: 1px solid var(--hd-card-border); border-radius: 5px; }
+@media (max-width: 600px) {
+  table.hd-lectures tbody tr { grid-template-columns: 104px minmax(0, 1fr); column-gap: .8rem; }
+  table.hd-lectures tbody td { font-size: .95rem; }
+  table.hd-lectures tbody td:first-child { font-size: 1rem; }
+}
+/* Rules compared: a rule a card, its five leagues side by side, or stacked on a phone */
+.hd-wide table, .hd-wide tbody { display: block; border: 0; }
+.hd-wide thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hd-wide tbody tr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-bottom: .9rem; }
+.hd-wide tbody td { display: block; border: 0; border-left: 1px solid var(--hd-rule); padding: .5rem .6rem .6rem; font-size: .9rem; line-height: 1.4; background: none; box-shadow: none; }
+.hd-wide tbody td:nth-child(2) { border-left: 0; }
+.hd-wide tbody td:first-child { grid-column: 1 / -1; font-size: 1.05rem; padding: .35rem .8rem; border-left: 0; }
+.hd-wide tbody td:first-child [id] { scroll-margin-top: 5rem; }
+.hd-wide tbody td:first-child a { color: inherit; font-weight: 700; text-decoration: none; }
+.hd-wide tbody td:first-child a:hover { text-decoration: underline; }
+.hd-league { display: block; font-weight: 600; font-size: .85rem; color: var(--hd-muted); }
+.hd-wide .hd-cite { display: block; white-space: normal; margin-top: .15rem; }
+.hd-wide .hd-cite::before { content: none; }
+.hd-wide .hd-cell-gap { display: block; font-size: 1em; }
+@media (max-width: 900px) {
+  .hd-wide tbody tr { grid-template-columns: minmax(0, 1fr); }
+  .hd-wide tbody td { display: grid; grid-template-columns: 5.8rem minmax(0, 1fr); column-gap: .6rem; border-left: 0; border-top: 1px solid var(--hd-rule); font-size: .95rem; }
+  .hd-wide tbody td:first-child { display: block; border-top: 0; }
+}
+@media (max-width: 1200px) { .hd-cite { white-space: normal; } }

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="An orange O and a teal X">
+<mask id="gap"><rect width="64" height="64" fill="#fff"/><path d="M33 33L55 55M55 33L33 55" stroke="#000" stroke-width="15" stroke-linecap="round"/></mask>
+<circle cx="23" cy="23" r="15.5" fill="none" stroke="#F39F1E" stroke-width="8" mask="url(#gap)"/>
+<path d="M33 33L55 55M55 33L33 55" fill="none" stroke="#209CAD" stroke-width="8" stroke-linecap="round"/>
+</svg>
