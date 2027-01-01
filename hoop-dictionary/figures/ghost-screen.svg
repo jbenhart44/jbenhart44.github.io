@@ -9,15 +9,15 @@
   <path d="M 218.0 295.5 A 40.0 40.0 0 0 1 298.0 295.5" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.1"/>
   <line x1="228.0" y1="308.0" x2="288.0" y2="308.0" stroke="var(--court-line, #7d8894)" stroke-width="2.6"/>
   <circle cx="258.0" cy="295.5" r="7.5" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="2"/>
-  <line x1="288.0" y1="150.0" x2="314.0" y2="118.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
-  <line x1="314.0" y1="118.0" x2="163.0" y2="65.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
-  <path d="M 348.0,73.0 L 348.33,69.32 L 348.43,66.1 L 348.09,63.75 L 347.19,62.53 L 345.68,62.54 L 343.6,63.68 L 341.08,65.69 L 338.33,68.17 L 335.58,70.64 L 333.07,72.65 L 330.99,73.79 L 329.48,73.8 L 328.57,72.58 L 328.24,70.23 L 328.33,67.02 L 328.67,63.33 L 329.0,59.65 L 329.1,56.43 L 328.76,54.08 L 327.86,52.87 L 326.34,52.88 L 324.26,54.02 L 321.75,56.02 L 319.0,58.5 L 316.25,60.98 L 313.74,62.98 L 311.66,64.12 L 310.14,64.13 L 309.24,62.92 L 308.9,60.57 L 309.0,57.35 L 309.33,53.67 L 309.67,49.98 L 309.76,46.77 L 309.43,44.42 L 308.52,43.2 L 307.01,43.21 L 304.93,44.35 L 302.42,46.36 L 299.67,48.83 L 296.92,51.31 L 294.4,53.32 L 292.32,54.46 L 290.81,54.47 L 289.91,53.25 L 289.57,50.9 L 289.67,47.68 L 290.0,44.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.7"/>
-  <line x1="290.0" y1="44.0" x2="182.0" y2="58.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.7" stroke-dasharray="7 5"/>
+  <path d="M 268.0,178.0 L 301.83,133.87 L 303.95,130.79 L 305.46,127.89 L 306.34,125.18 L 306.6,122.65 L 306.24,120.31 L 305.26,118.16 L 303.66,116.18 L 301.44,114.4 L 298.59,112.79 L 295.13,111.38 L 163.0,65.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
+  <path d="M 348.0,73.0 L 346.91,70.29 L 345.74,67.78 L 344.42,65.63 L 342.91,63.99 L 341.16,62.94 L 339.17,62.51 L 336.94,62.68 L 334.51,63.34 L 331.94,64.38 L 329.29,65.6 L 326.64,66.83 L 324.07,67.86 L 321.64,68.53 L 319.41,68.69 L 317.42,68.27 L 315.67,67.21 L 314.16,65.57 L 312.84,63.42 L 311.67,60.91 L 310.58,58.21 L 309.49,55.5 L 308.32,52.99 L 307.0,50.84 L 305.49,49.2 L 303.74,48.15 L 301.75,47.72 L 299.52,47.88 L 297.09,48.55 L 294.52,49.58 L 291.87,50.81 L 289.22,52.04 L 286.65,53.07 L 284.22,53.74 L 281.99,53.9 L 280.0,53.47 L 278.25,52.42 L 276.74,50.78 L 275.42,48.63 L 274.25,46.12 L 273.16,43.41 L 262.0,39.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.7"/>
+  <line x1="251.0" y1="39.0" x2="182.0" y2="54.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.7" stroke-dasharray="7 5"/>
+  <line x1="338.0" y1="108.0" x2="312.0" y2="84.0" stroke="var(--hd-defense, #209CAD)" fill="none" marker-end="url(#hd-arrow-d)" stroke-width="1.9"/>
   <circle cx="348.0" cy="73.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
   <text x="348.0" y="73.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">1</text>
   <circle cx="365.25" cy="55.75" r="6.2" fill="#10242b" stroke="#fff" stroke-width="0.8"/>
-  <circle cx="288.0" cy="150.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
-  <text x="288.0" y="150.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">4</text>
+  <circle cx="268.0" cy="178.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
+  <text x="268.0" y="178.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">4</text>
   <circle cx="470.0" cy="308.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
   <text x="470.0" y="308.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">2</text>
   <circle cx="46.0" cy="308.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>

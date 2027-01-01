@@ -11,8 +11,7 @@
   <circle cx="258.0" cy="275.5" r="7.5" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="2"/>
   <line x1="124.0" y1="204.0" x2="158.0" y2="204.0" stroke="var(--hd-offense, #C97400)" stroke-width="3" stroke-linecap="round"/>
   <line x1="168.0" y1="204.0" x2="202.0" y2="204.0" stroke="var(--hd-offense, #C97400)" stroke-width="3" stroke-linecap="round"/>
-  <line x1="196.0" y1="241.0" x2="116.0" y2="223.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
-  <line x1="109.0" y1="214.0" x2="100.0" y2="100.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
+  <path d="M 196.0,241.0 L 127.55,226.22 L 123.82,225.22 L 120.46,223.9 L 117.46,222.27 L 114.83,220.33 L 112.56,218.07 L 110.66,215.49 L 109.12,212.6 L 107.94,209.4 L 107.14,205.88 L 106.69,202.04 L 100.0,100.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
   <line x1="336.0" y1="60.0" x2="110.0" y2="92.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.7" stroke-dasharray="7 5"/>
   <circle cx="348.0" cy="53.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
   <text x="348.0" y="53.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">1</text>

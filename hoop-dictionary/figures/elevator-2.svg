@@ -11,6 +11,8 @@
   <circle cx="258.0" cy="295.5" r="7.5" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="2"/>
   <line x1="216.0" y1="178.5" x2="250.0" y2="178.5" stroke="var(--hd-offense, #C97400)" stroke-width="3" stroke-linecap="round"/>
   <line x1="458.0" y1="148.0" x2="288.5" y2="79.5" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.7" stroke-dasharray="7 5"/>
+  <line x1="150.4" y1="298.2" x2="175.4" y2="323.2" stroke="var(--hd-defense, #209CAD)" stroke-width="2" opacity="0.3"/>
+  <line x1="150.4" y1="323.2" x2="175.4" y2="298.2" stroke="var(--hd-defense, #209CAD)" stroke-width="2" opacity="0.3"/>
   <line x1="162.9" y1="310.7" x2="225.0" y2="212.0" stroke="var(--hd-defense, #209CAD)" fill="none" marker-end="url(#hd-arrow-d)" stroke-width="1.9"/>
   <circle cx="458.0" cy="148.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
   <text x="458.0" y="148.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">1</text>

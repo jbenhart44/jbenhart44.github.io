@@ -39,5 +39,6 @@
   <line x1="225.5" y1="262.5" x2="250.5" y2="237.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
   <text x="238.0" y="231.0" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x5</text>
   <text x="418.0" y="66.0" text-anchor="middle" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">trap the wing</text>
-  <text x="250.0" y="229.0" text-anchor="start" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">baseline runner</text>
+  <text x="250.0" y="215.0" text-anchor="start" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">baseline</text>
+  <text x="250.0" y="229.0" text-anchor="start" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">runner</text>
 </svg>

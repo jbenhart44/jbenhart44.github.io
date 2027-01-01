@@ -9,9 +9,9 @@
   <path d="M 260.0 297.5 A 40.0 40.0 0 0 1 340.0 297.5" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.1"/>
   <line x1="270.0" y1="310.0" x2="330.0" y2="310.0" stroke="var(--court-line, #7d8894)" stroke-width="2.6"/>
   <circle cx="300.0" cy="297.5" r="7.5" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="2"/>
-  <line x1="206.041411145583" y1="212.18586005365012" x2="239.958588854417" y2="209.81413994634988" stroke="var(--hd-offense, #C97400)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="206.041411145583" y1="217.18586005365012" x2="239.958588854417" y2="214.81413994634988" stroke="var(--hd-offense, #C97400)" stroke-width="3" stroke-linecap="round"/>
   <line x1="397.9791847198287" y1="266.0208152801713" x2="422.0208152801713" y2="241.97918471982868" stroke="var(--hd-offense, #C97400)" stroke-width="3" stroke-linecap="round"/>
-  <line x1="220.0" y1="280.0" x2="224.0" y2="219.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
+  <line x1="220.0" y1="280.0" x2="224.0" y2="224.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
   <line x1="380.0" y1="160.0" x2="407.6" y2="246.4" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
   <line x1="220.0" y1="160.0" x2="312.0" y2="281.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
   <line x1="380.0" y1="280.0" x2="496.0" y2="314.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
@@ -44,6 +44,6 @@
   <line x1="351.5" y1="338.5" x2="376.5" y2="313.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
   <text x="364.0" y="307.0" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x1</text>
   <text x="300.0" y="335.0" text-anchor="middle" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">first option</text>
-  <text x="498.0" y="296.0" text-anchor="middle" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">corner</text>
+  <text x="486.0" y="293.0" text-anchor="middle" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">corner</text>
   <text x="376.0" y="385.0" text-anchor="start" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">inbounder</text>
 </svg>

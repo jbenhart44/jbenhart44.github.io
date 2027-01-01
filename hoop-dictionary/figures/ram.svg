@@ -11,9 +11,10 @@
   <circle cx="258.0" cy="295.5" r="7.5" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="2"/>
   <line x1="272.0" y1="226.5" x2="306.0" y2="226.5" stroke="var(--hd-offense, #C97400)" stroke-width="3" stroke-linecap="round"/>
   <line x1="276.0" y1="107.0" x2="276.0" y2="73.0" stroke="var(--hd-offense, #C97400)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="458.0" cy="148.0" r="15.0" fill="none" stroke="var(--hd-offense, #C97400)" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.6"/>
   <line x1="458.0" y1="148.0" x2="301.0" y2="201.1" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
   <line x1="338.0" y1="278.0" x2="294.0" y2="102.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
-  <path d="M 258.0,53.0 L 258.97,56.9 L 260.1,60.3 L 261.51,62.77 L 263.29,64.02 L 265.47,63.97 L 268.02,62.71 L 270.85,60.52 L 273.83,57.83 L 276.82,55.14 L 279.65,52.95 L 282.2,51.69 L 284.38,51.64 L 286.16,52.9 L 287.57,55.37 L 288.69,58.77 L 289.67,62.67 L 290.64,66.56 L 291.77,69.96 L 293.18,72.43 L 294.96,73.69 L 297.13,73.64 L 299.68,72.38 L 302.52,70.19 L 305.5,67.5 L 308.48,64.81 L 311.32,62.62 L 313.87,61.36 L 316.04,61.31 L 317.82,62.57 L 319.23,65.04 L 320.36,68.44 L 321.33,72.33 L 322.31,76.23 L 323.43,79.63 L 324.84,82.1 L 326.62,83.36 L 328.8,83.31 L 331.35,82.05 L 334.18,79.86 L 337.17,77.17 L 340.15,74.48 L 342.98,72.29 L 345.53,71.03 L 347.71,70.98 L 349.49,72.23 L 350.9,74.7 L 352.03,78.1 L 353.0,82.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.7"/>
+  <path d="M 258.0,53.0 L 259.42,55.83 L 260.9,58.45 L 262.51,60.66 L 264.29,62.3 L 266.27,63.29 L 268.47,63.58 L 270.86,63.21 L 273.43,62.27 L 276.12,60.93 L 278.88,59.37 L 281.64,57.82 L 284.33,56.48 L 286.9,55.54 L 289.29,55.17 L 291.49,55.46 L 293.47,56.45 L 295.25,58.09 L 296.86,60.3 L 298.34,62.92 L 299.76,65.75 L 301.18,68.58 L 302.66,71.2 L 304.27,73.4 L 306.05,75.05 L 308.03,76.03 L 310.23,76.32 L 312.62,75.95 L 315.19,75.02 L 317.88,73.68 L 320.64,72.12 L 323.4,70.57 L 326.09,69.22 L 328.66,68.29 L 331.06,67.92 L 333.25,68.21 L 335.23,69.19 L 337.01,70.84 L 338.62,73.05 L 340.1,75.67 L 341.52,78.5 L 353.0,82.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.7"/>
   <line x1="294.0" y1="102.0" x2="250.0" y2="198.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
   <circle cx="258.0" cy="53.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
   <text x="258.0" y="53.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">1</text>
@@ -41,7 +42,7 @@
   <line x1="65.5" y1="255.5" x2="90.5" y2="280.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
   <line x1="65.5" y1="280.5" x2="90.5" y2="255.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
   <text x="78.0" y="296.75" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x3</text>
-  <text x="268.0" y="228.0" text-anchor="end" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">pin-down for</text>
-  <text x="268.0" y="242.0" text-anchor="end" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">the screener</text>
+  <text x="262.0" y="228.0" text-anchor="end" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">pin-down for</text>
+  <text x="262.0" y="242.0" text-anchor="end" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">the screener</text>
   <text x="280.5" y="273.0" text-anchor="end" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">late</text>
 </svg>

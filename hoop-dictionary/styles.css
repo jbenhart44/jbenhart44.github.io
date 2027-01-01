@@ -79,17 +79,13 @@ a:hover, .quarto-xref:hover { color: var(--hd-link-hover); }
 /* The navbar links as tiles that light up on hover. Jake, 2026-11-12, WEB-60. The accent is
    this site's orange, as for every link hover here; the current page stays lit. */
 .navbar .navbar-nav { gap: .45rem; }
-.navbar .navbar-nav .nav-link {
+.navbar .navbar-nav .nav-link, .hd-jump a {
   padding: .38rem .7rem; border: 1px solid #e5e7eb; border-radius: 6px;
   background: #fff; color: #111827; font-size: .85rem; font-weight: 400; line-height: 1.2;
 }
-.navbar .navbar-nav .nav-link:hover,
-.navbar .navbar-nav .nav-link:focus-visible,
-.navbar .navbar-nav .nav-link.active { border-color: var(--hd-orange-stroke); color: var(--hd-orange-ink); }
-body.quarto-dark .navbar .navbar-nav .nav-link { background: transparent; border-color: var(--hd-rule); color: #e6edf3; }
-body.quarto-dark .navbar .navbar-nav .nav-link:hover,
-body.quarto-dark .navbar .navbar-nav .nav-link:focus-visible,
-body.quarto-dark .navbar .navbar-nav .nav-link.active { border-color: var(--hd-orange); color: var(--hd-orange); }
+:is(.navbar .navbar-nav .nav-link, .hd-jump a):is(:hover, :focus-visible, .active) { border-color: var(--hd-orange-stroke); color: var(--hd-orange-ink); }
+body.quarto-dark :is(.navbar .navbar-nav .nav-link, .hd-jump a) { background: transparent; border-color: var(--hd-rule); color: #e6edf3; }
+body.quarto-dark :is(.navbar .navbar-nav .nav-link, .hd-jump a):is(:hover, :focus-visible, .active) { border-color: var(--hd-orange); color: var(--hd-orange); }
 @media (max-width: 1199.98px) { .navbar .navbar-nav .nav-link { display: inline-block; margin: 2px 0; } }
 
 /* The home page as a landing page: no sidebar, no
@@ -99,13 +95,7 @@ body.hd-landing .navbar .navbar-collapse .navbar-nav,
 body.hd-landing .navbar .navbar-toggler { display: none; }
 body.hd-landing #title-block-header { border-bottom: 3px solid var(--hd-orange); padding-bottom: .7rem; margin-bottom: 1rem; }
 .hd-jump p { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 1.2rem; }
-.hd-jump a {
-  display: inline-block; padding: .38rem .7rem; border: 1px solid #e5e7eb; border-radius: 6px;
-  background: #fff; color: #111827; font-size: .85rem; font-weight: 400; line-height: 1.2; text-decoration: none;
-}
-.hd-jump a:hover, .hd-jump a:focus-visible { border-color: var(--hd-orange-stroke); color: var(--hd-orange-ink); }
-body.quarto-dark .hd-jump a { background: transparent; border-color: var(--hd-rule); color: #e6edf3; }
-body.quarto-dark .hd-jump a:hover, body.quarto-dark .hd-jump a:focus-visible { border-color: var(--hd-orange); color: var(--hd-orange); }
+.hd-jump a { display: inline-block; text-decoration: none; }
 
 /* The home page's Motivation, Jake's own words (after the Shot Maps home, WEX-12). */
 .hd-motivation { margin: 0 0 1.4rem; }
@@ -159,6 +149,8 @@ h2 .header-section-number { color: var(--hd-number); opacity: 1; }
   font-size: 0.9em;
   display: inline-block;
 }
+
+.hd-whole { white-space: nowrap; }   /* 1979-80, 1-2-2, 4-on-3: never "1979-" over "80" (tools/titles.lua) */
 
 /* ---- Court diagrams ---- */
 figure svg, .hd-court svg {
@@ -308,15 +300,23 @@ figure.quarto-float-cov > figcaption, figure.quarto-float-era > figcaption, figu
 #hd-lookup td:nth-child(4) { padding: 0; }
 #hd-lookup td:nth-child(4):empty { display: none; }
 #hd-lookup .hd-term-figure { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #fff; }
+/* A full court is twice as tall as it is wide and came out the size of a stamp: its card shows the top half, where the press
+   is. The card's own frame does the cutting, because Safari does not crop a drawing with object-fit. */
+:is(#hd-lookup:not(.hd-typed), table.hd-lectures) a:has(.hd-full) { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: #fff; }   /* white, or the dark theme shows beside the court */
+:is(#hd-lookup:not(.hd-typed), table.hd-lectures) .hd-term-figure.hd-full { aspect-ratio: auto; height: auto; width: 90%; margin-inline: auto; }   /* at 100% the cut went through a player */
+:is(#hd-lookup:not(.hd-typed), table.hd-lectures) .hd-term-figure.hd-full[src*="one-two-one-one"] { width: 76%; }   /* down to its fourth defender, at half court */
+:is(#hd-lookup:not(.hd-typed), table.hd-lectures) .hd-term-figure.hd-full[src*="press-break"] { width: 72%; }   /* down to the man in the middle, who is the answer */
 /* nothing typed: name and court; a term with no court shows its meaning in the court's place */
 #hd-lookup:not(.hd-typed) :is(td:first-child em, td:nth-child(3), td:nth-child(5), .hd-haspic td:nth-child(2)) { display: none; }
 #hd-lookup:not(.hd-typed) td:nth-child(2) { font-size: .85rem; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; padding-bottom: 0; margin-bottom: .5rem; }
 /* something typed: the whole card */
 #hd-lookup.hd-typed tbody { grid-template-columns: minmax(0, 1fr); }
-#hd-lookup.hd-typed tbody tr { display: grid; grid-template-columns: clamp(250px, 46%, 330px) minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; }
+#hd-lookup.hd-typed tbody tr { display: grid; grid-template-columns: clamp(250px, 52%, 460px) minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; }
 #hd-lookup.hd-typed tbody tr:not(.hd-haspic) { grid-template-columns: 0 minmax(0, 1fr) auto; }
 #hd-lookup.hd-typed td:first-child { grid-column: 1 / -1; font-size: 1.1rem; padding: .35rem .9rem; }
 #hd-lookup.hd-typed td:nth-child(4) { grid-column: 1; grid-row: 2 / 4; }
+#hd-lookup.hd-typed .hd-term-figure.hd-full { aspect-ratio: auto; max-width: 300px; margin-inline: auto; }
+#hd-lookup.hd-typed td:nth-child(4):has(.hd-full) { background: #fff; }
 #hd-lookup.hd-typed td:nth-child(2) { grid-column: 2 / 4; grid-row: 2; padding: .6rem .9rem .2rem; }
 #hd-lookup.hd-typed td:nth-child(5) { grid-column: 2; grid-row: 3; padding: .2rem .9rem .6rem; font-size: .9rem; }
 #hd-lookup.hd-typed td:nth-child(3) { grid-column: 3; grid-row: 3; padding: .2rem .9rem .6rem; font-size: .9rem; }
@@ -346,8 +346,13 @@ figure.quarto-float-cov > figcaption, figure.quarto-float-era > figcaption, figu
 .hd-term-meta { font-size: .88rem; color: var(--hd-muted); }
 .hd-term .hd-term-figure { display: block; width: 100%; margin: .2rem 0; background: var(--hd-white); }
 .hd-term > p:last-child { border-top: 1px solid var(--hd-rule); padding-top: .5rem; margin: .4rem 0 0; }
-@media (min-width: 768px) {
-  .hd-term:not(.hd-home-card):has(.hd-term-figure) { display: grid; grid-template-columns: clamp(300px, 48%, 330px) minmax(0, 1fr); column-gap: 1.1rem; align-items: start; grid-auto-rows: min-content; }
+/* A drawing's labels are 1.35 ft high on a 50 ft court, so 400 px of court gives them about 10 px. Narrower than a computer's
+   window there is no room for that beside the words, and the court takes the card's whole width, as on a phone. */
+.hd-term .hd-term-figure { max-width: 520px; margin-inline: auto; }
+.hd-term .hd-term-figure.hd-full { max-width: 330px; }   /* a full court is twice as tall as it is wide */
+@media (min-width: 1200px) {
+  .hd-term:not(.hd-home-card):has(.hd-term-figure) { display: grid; grid-template-columns: 56% minmax(0, 1fr); column-gap: 1.1rem; align-items: start; grid-auto-rows: min-content; }
+  .hd-term:not(.hd-home-card):has(.hd-term-figure.hd-full) { grid-template-columns: 330px minmax(0, 1fr); }
   .hd-term:not(.hd-home-card):has(.hd-term-figure) > * { grid-column: 2; }
   .hd-term:not(.hd-home-card):has(.hd-term-figure) > :has(.hd-term-figure) { grid-column: 1; grid-row: 2 / span 9; margin: 0; }
   .hd-term:not(.hd-home-card):has(.hd-term-figure) > h3, .hd-term:not(.hd-home-card):has(.hd-term-figure) > p:last-child { grid-column: 1 / -1; }
@@ -430,7 +435,7 @@ div.hd-card dt:last-of-type { box-shadow: inset 4px 0 0 var(--other); }
 /* ---- Pointing at a term in a lecture opens its card (_nav_active.html) ---- */
 .tippy-box[data-theme~=hd] { background: var(--hd-card-bg); color: var(--bs-body-color); border: 1px solid var(--hd-card-border); border-radius: var(--hd-radius); box-shadow: 0 4px 18px rgba(16, 36, 43, .3); overflow: hidden; }
 .tippy-box[data-theme~=hd] .tippy-content { padding: 0; }
-.hd-peek { width: 330px; font-size: .92rem; line-height: 1.4; }
+.hd-peek { width: 400px; max-width: 92vw; font-size: .92rem; line-height: 1.4; }
 .hd-peek .hd-name { padding: .35rem .8rem; font-size: 1rem; }
 .hd-peek p { margin: 0; padding: .55rem .8rem; }
 .hd-peek img { display: block; width: 100%; max-height: 300px; object-fit: contain; background: #fff; }
@@ -456,7 +461,8 @@ table.hd-lectures tbody td:first-child { font-size: 1.1rem; font-weight: 600; }
 table.hd-lectures tbody td:nth-child(3) { grid-column: 1; grid-row: 1 / 3; }
 table.hd-lectures tbody tr:not(:has(img)) td { grid-column: 1 / -1; }
 table.hd-lectures tbody tr:not(:has(img)) td:nth-child(3) { display: none; }
-table.hd-lectures img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #fff; border: 1px solid var(--hd-card-border); border-radius: 5px; }
+table.hd-lectures img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #fff; }
+table.hd-lectures :is(img:not(.hd-full), a:has(.hd-full)) { border: 1px solid var(--hd-card-border); border-radius: 5px; }
 @media (max-width: 600px) {
   table.hd-lectures tbody tr { grid-template-columns: 104px minmax(0, 1fr); column-gap: .8rem; }
   table.hd-lectures tbody td { font-size: .95rem; }

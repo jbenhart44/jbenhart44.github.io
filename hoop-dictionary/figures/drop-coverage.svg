@@ -1,47 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516.0 356.0" width="516.0" role="img" aria-label="A pick-and-roll from the right slot. The screener stands beside the handler's defender, with the screen bar between them, touching neither. The handler dribbles over the top of the screen, marked over the top, turns the corner and dribbles down into the free-throw circle, where the pull-up jumper is marked. The handler's defender takes a short arrow up past the top of the screen bar, chasing over it, and stops below the handler's dribble. The screener rolls and stops at the top of the paint, level with the screener's defender, who starts there and back-pedals toward the rim along an arrow labeled drop, so the roller and the handler are both in front of him. Three shooters are spaced in the two corners and on the left wing, each with a defender." class="hd-court-svg" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516.0 366.0" width="516.0" role="img" aria-label="A pick-and-roll from the right slot. The screener stands beside the handler's defender, with the screen bar between them, touching neither. The handler dribbles over the top of the screen, marked over the top, turns the corner and dribbles down into the free-throw circle, where the pull-up jumper is marked. The handler's defender takes a short arrow up past the top of the screen bar, chasing over it, and stops below the handler's dribble. The screener rolls and stops at the top of the paint, level with the screener's defender, who starts there and back-pedals toward the rim along an arrow labeled drop, so the roller and the handler are both in front of him. Three shooters are spaced in the two corners and on the left wing, each with a defender." class="hd-court-svg" font-family="Helvetica, Arial, sans-serif">
   <title>Drop coverage: the big stays back, the guard chases over, the pull-up is conceded</title>
   <defs><marker id="hd-arrow-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--hd-offense, #C97400)"/></marker><marker id="hd-arrow-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--hd-defense, #209CAD)"/></marker></defs>
-  <rect x="8.0" y="8.0" width="500.0" height="340.0" fill="var(--court-floor, #ffffff)" stroke="var(--court-line, #7d8894)" stroke-width="1.6"/>
-  <path d="M 38.0 348.0 L 38.0 206.02 A 237.5 237.5 0 0 1 478.0 206.02 L 478.0 348.0" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.6"/>
-  <rect x="178.0" y="158.0" width="160.0" height="190.0" stroke="var(--court-line, #7d8894)" fill="var(--court-paint, #f3efe6)" stroke-width="1.6"/>
-  <path d="M 198.0 158.0 A 60.0 60.0 0 0 1 318.0 158.0" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.6"/>
-  <path d="M 198.0 158.0 A 60.0 60.0 0 0 0 318.0 158.0" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.1" stroke-dasharray="5 4"/>
-  <path d="M 218.0 295.5 A 40.0 40.0 0 0 1 298.0 295.5" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.1"/>
-  <line x1="228.0" y1="308.0" x2="288.0" y2="308.0" stroke="var(--court-line, #7d8894)" stroke-width="2.6"/>
-  <circle cx="258.0" cy="295.5" r="7.5" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="2"/>
-  <line x1="313.9203468558817" y1="122.69999418811571" x2="320.27965314411836" y2="89.30000581188429" stroke="var(--hd-offense, #C97400)" stroke-width="3" stroke-linecap="round"/>
-  <path d="M 348.0,73.0 L 347.6,69.27 L 347.04,66.04 L 346.2,63.74 L 344.99,62.65 L 343.37,62.87 L 341.38,64.29 L 339.1,66.65 L 336.67,69.5 L 334.23,72.35 L 331.96,74.71 L 329.96,76.13 L 328.34,76.35 L 327.13,75.26 L 326.29,72.96 L 325.73,69.73 L 325.33,66.0 L 324.93,62.27 L 324.38,59.04 L 323.54,56.74 L 322.32,55.65 L 320.7,55.87 L 318.71,57.29 L 316.43,59.65 L 314.0,62.5 L 311.57,65.35 L 309.29,67.71 L 307.3,69.13 L 305.68,69.35 L 304.46,68.26 L 303.62,65.96 L 303.07,62.73 L 302.67,59.0 L 302.27,55.27 L 301.71,52.04 L 300.87,49.74 L 299.66,48.65 L 298.04,48.87 L 296.04,50.29 L 293.77,52.65 L 291.33,55.5 L 288.9,58.35 L 286.62,60.71 L 284.63,62.13 L 283.01,62.35 L 281.8,61.26 L 280.96,58.96 L 280.4,55.73 L 280.0,52.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.7"/>
-  <path d="M 273.5,63.5 L 269.86,62.91 L 266.68,62.59 L 264.33,62.75 L 263.08,63.54 L 263.02,65.02 L 264.05,67.13 L 265.92,69.72 L 268.25,72.58 L 270.58,75.44 L 272.45,78.04 L 273.48,80.15 L 273.42,81.63 L 272.17,82.42 L 269.82,82.58 L 266.64,82.25 L 263.0,81.67 L 259.36,81.08 L 256.18,80.75 L 253.83,80.91 L 252.58,81.7 L 252.52,83.18 L 253.55,85.29 L 255.42,87.89 L 257.75,90.75 L 260.08,93.61 L 261.95,96.21 L 262.98,98.32 L 262.92,99.8 L 261.67,100.59 L 259.32,100.75 L 256.14,100.42 L 252.5,99.83 L 248.86,99.25 L 245.68,98.92 L 243.33,99.08 L 242.08,99.87 L 242.02,101.35 L 243.05,103.46 L 244.92,106.06 L 247.25,108.92 L 249.58,111.78 L 251.45,114.37 L 252.48,116.48 L 252.42,117.96 L 251.17,118.75 L 248.82,118.91 L 245.64,118.59 L 242.0,118.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.7"/>
-  <line x1="296.0" y1="102.0" x2="290.0" y2="176.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
-  <line x1="338.0" y1="110.0" x2="326.0" y2="82.0" stroke="var(--hd-defense, #209CAD)" fill="none" marker-end="url(#hd-arrow-d)" stroke-width="1.9"/>
-  <line x1="264.0" y1="176.0" x2="262.0" y2="230.0" stroke="var(--hd-defense, #209CAD)" fill="none" marker-end="url(#hd-arrow-d)" stroke-width="1.9"/>
-  <circle cx="348.0" cy="73.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
-  <text x="348.0" y="73.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">1</text>
-  <circle cx="365.25" cy="55.75" r="6.2" fill="#10242b" stroke="#fff" stroke-width="0.8"/>
-  <circle cx="296.0" cy="102.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
-  <text x="296.0" y="102.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">5</text>
-  <circle cx="470.0" cy="308.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
-  <text x="470.0" y="308.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">2</text>
-  <circle cx="46.0" cy="308.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
-  <text x="46.0" y="308.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">3</text>
-  <circle cx="58.0" cy="148.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
-  <text x="58.0" y="148.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">4</text>
-  <line x1="325.5" y1="97.5" x2="350.5" y2="122.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <line x1="325.5" y1="122.5" x2="350.5" y2="97.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="338.0" y="138.75" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x1</text>
-  <line x1="251.5" y1="163.5" x2="276.5" y2="188.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <line x1="251.5" y1="188.5" x2="276.5" y2="163.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="247.0" y="180.5" text-anchor="end" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x5</text>
-  <line x1="435.5" y1="255.5" x2="460.5" y2="280.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <line x1="435.5" y1="280.5" x2="460.5" y2="255.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="448.0" y="249.0" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x2</text>
-  <line x1="65.5" y1="255.5" x2="90.5" y2="280.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <line x1="65.5" y1="280.5" x2="90.5" y2="255.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="78.0" y="296.75" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x3</text>
-  <line x1="95.5" y1="165.5" x2="120.5" y2="190.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <line x1="95.5" y1="190.5" x2="120.5" y2="165.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="108.0" y="206.75" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x4</text>
-  <text x="322.0" y="34.0" text-anchor="middle" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">over the top</text>
-  <text x="248.0" y="234.0" text-anchor="end" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">drop</text>
-  <text x="242.0" y="140.0" text-anchor="middle" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">pull-up</text>
+  <rect x="8.0" y="8.0" width="500.0" height="350.0" fill="var(--court-floor, #ffffff)" stroke="var(--court-line, #7d8894)" stroke-width="1.6"/>
+  <path d="M 38.0 358.0 L 38.0 216.02 A 237.5 237.5 0 0 1 478.0 216.02 L 478.0 358.0" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.6"/>
+  <rect x="178.0" y="168.0" width="160.0" height="190.0" stroke="var(--court-line, #7d8894)" fill="var(--court-paint, #f3efe6)" stroke-width="1.6"/>
+  <path d="M 198.0 168.0 A 60.0 60.0 0 0 1 318.0 168.0" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.6"/>
+  <path d="M 198.0 168.0 A 60.0 60.0 0 0 0 318.0 168.0" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <path d="M 218.0 305.5 A 40.0 40.0 0 0 1 298.0 305.5" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.1"/>
+  <line x1="228.0" y1="318.0" x2="288.0" y2="318.0" stroke="var(--court-line, #7d8894)" stroke-width="2.6"/>
+  <circle cx="258.0" cy="305.5" r="7.5" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="2"/>
+  <line x1="313.9203468558817" y1="132.6999941881157" x2="320.27965314411836" y2="99.30000581188429" stroke="var(--hd-offense, #C97400)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 348.0,83.0 L 347.19,80.12 L 346.29,77.43 L 345.19,75.09 L 343.84,73.24 L 342.17,71.97 L 340.19,71.31 L 337.9,71.22 L 335.35,71.63 L 332.62,72.39 L 329.78,73.34 L 326.94,74.29 L 324.2,75.05 L 321.66,75.45 L 319.37,75.36 L 317.38,74.7 L 315.72,73.43 L 314.37,71.59 L 313.27,69.25 L 312.37,66.56 L 311.56,63.67 L 310.75,60.79 L 309.85,58.1 L 308.75,55.76 L 307.39,53.92 L 305.73,52.65 L 303.75,51.99 L 301.17,51.81 L 298.65,52.35 L 295.65,53.31 L 293.02,54.73 L 290.63,56.53 L 288.99,58.33 L 288.05,59.8 L 286.24,61.2 L 285.73,61.79 L 284.91,61.77 L 282.64,62.13 L 280.82,61.82 L 278.28,61.71 L 275.31,62.08 L 272.34,62.76 L 269.62,63.59 L 267.2,64.92 L 265.38,66.32 L 264.15,68.01 L 263.54,70.01 L 263.51,72.3 L 263.97,74.84 L 264.8,77.56 L 265.81,80.37 L 266.83,83.19 L 267.66,85.91 L 268.12,88.44 L 268.09,90.73 L 267.47,92.73 L 266.24,94.42 L 264.43,95.82 L 262.12,96.97 L 259.45,97.94 L 256.59,98.82 L 253.73,99.7 L 251.06,100.67 L 248.75,101.82 L 246.94,103.22 L 245.71,104.91 L 245.09,106.91 L 245.06,109.2 L 245.52,111.73 L 246.35,114.45 L 247.37,117.27 L 242.0,128.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.7"/>
+  <line x1="296.0" y1="112.0" x2="290.0" y2="186.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
+  <path d="M 338.0,120.0 L 333.05,104.6 L 332.16,102.16 L 331.1,99.86 L 329.88,97.73 L 328.5,95.74 L 326.95,93.9 L 325.23,92.22 L 323.36,90.69 L 321.31,89.32 L 319.11,88.09 L 316.74,87.02 L 297.0,79.0" stroke="var(--hd-defense, #209CAD)" fill="none" marker-end="url(#hd-arrow-d)" stroke-width="1.9"/>
+  <line x1="264.0" y1="186.0" x2="262.0" y2="240.0" stroke="var(--hd-defense, #209CAD)" fill="none" marker-end="url(#hd-arrow-d)" stroke-width="1.9"/>
+  <circle cx="348.0" cy="83.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
+  <text x="348.0" y="83.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">1</text>
+  <circle cx="365.25" cy="65.75" r="6.2" fill="#10242b" stroke="#fff" stroke-width="0.8"/>
+  <circle cx="296.0" cy="112.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
+  <text x="296.0" y="112.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">5</text>
+  <circle cx="470.0" cy="318.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
+  <text x="470.0" y="318.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">2</text>
+  <circle cx="46.0" cy="318.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
+  <text x="46.0" y="318.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">3</text>
+  <circle cx="58.0" cy="158.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
+  <text x="58.0" y="158.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">4</text>
+  <line x1="325.5" y1="107.5" x2="350.5" y2="132.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="325.5" y1="132.5" x2="350.5" y2="107.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="338.0" y="148.75" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x1</text>
+  <line x1="251.5" y1="173.5" x2="276.5" y2="198.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="251.5" y1="198.5" x2="276.5" y2="173.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="247.0" y="190.5" text-anchor="end" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x5</text>
+  <line x1="435.5" y1="265.5" x2="460.5" y2="290.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="435.5" y1="290.5" x2="460.5" y2="265.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="448.0" y="259.0" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x2</text>
+  <line x1="65.5" y1="265.5" x2="90.5" y2="290.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="65.5" y1="290.5" x2="90.5" y2="265.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="78.0" y="306.75" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x3</text>
+  <line x1="95.5" y1="175.5" x2="120.5" y2="200.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="95.5" y1="200.5" x2="120.5" y2="175.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="108.0" y="216.75" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x4</text>
+  <text x="322.0" y="30.0" text-anchor="middle" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">over the top</text>
+  <text x="248.0" y="244.0" text-anchor="end" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">drop</text>
+  <text x="242.0" y="150.0" text-anchor="middle" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">pull-up</text>
 </svg>

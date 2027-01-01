@@ -9,9 +9,8 @@
   <path d="M 218.0 290.5 A 40.0 40.0 0 0 1 298.0 290.5" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.1"/>
   <line x1="228.0" y1="303.0" x2="288.0" y2="303.0" stroke="var(--court-line, #7d8894)" stroke-width="2.6"/>
   <circle cx="258.0" cy="290.5" r="7.5" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="2"/>
-  <line x1="338.0" y1="257.0" x2="338.0" y2="159.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
-  <line x1="344.0" y1="153.0" x2="452.0" y2="133.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
-  <line x1="272.0" y1="55.0" x2="446.0" y2="119.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.7" stroke-dasharray="7 5"/>
+  <path d="M 338.0,257.0 L 338.0,171.0 L 338.2,167.2 L 338.8,163.79 L 339.8,160.78 L 341.2,158.17 L 343.0,155.96 L 345.2,154.14 L 347.8,152.71 L 350.8,151.69 L 354.2,151.06 L 358.0,150.82 L 452.0,150.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.9"/>
+  <line x1="272.0" y1="55.0" x2="446.0" y2="135.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.7" stroke-dasharray="7 5"/>
   <circle cx="258.0" cy="48.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
   <text x="258.0" y="48.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">1</text>
   <circle cx="275.25" cy="30.75" r="6.2" fill="#10242b" stroke="#fff" stroke-width="0.8"/>
@@ -39,5 +38,5 @@
   <line x1="196.7" y1="308.9" x2="221.7" y2="283.9" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
   <text x="209.2" y="325.15" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x5</text>
   <text x="322.0" y="239.0" text-anchor="end" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">up the lane line</text>
-  <text x="400.0" y="169.0" text-anchor="middle" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">out to the wing</text>
+  <text x="400.0" y="174.0" text-anchor="middle" font-size="13.5" font-style="italic" fill="var(--hd-muted, #5b6672)" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">out to the wing</text>
 </svg>

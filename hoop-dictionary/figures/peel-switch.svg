@@ -9,9 +9,9 @@
   <path d="M 218.0 275.5 A 40.0 40.0 0 0 1 298.0 275.5" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="1.1"/>
   <line x1="228.0" y1="288.0" x2="288.0" y2="288.0" stroke="var(--court-line, #7d8894)" stroke-width="2.6"/>
   <circle cx="258.0" cy="275.5" r="7.5" stroke="var(--court-line, #7d8894)" fill="none" stroke-width="2"/>
-  <path d="M 458.0,128.0 L 453.47,127.88 L 449.32,128.11 L 445.9,128.98 L 443.41,130.71 L 441.94,133.36 L 441.41,136.86 L 441.59,141.0 L 442.17,145.5 L 442.74,150.0 L 442.93,154.14 L 442.39,157.64 L 440.92,160.29 L 438.44,162.02 L 435.01,162.89 L 430.87,163.12 L 426.33,163.0 L 421.8,162.88 L 417.66,163.11 L 414.23,163.98 L 411.74,165.71 L 410.27,168.36 L 409.74,171.86 L 409.93,176.0 L 410.5,180.5 L 411.07,185.0 L 411.26,189.14 L 410.73,192.64 L 409.26,195.29 L 406.77,197.02 L 403.34,197.89 L 399.2,198.12 L 394.67,198.0 L 390.13,197.88 L 385.99,198.11 L 382.56,198.98 L 380.08,200.71 L 378.61,203.36 L 378.07,206.86 L 378.26,211.0 L 378.83,215.5 L 379.41,220.0 L 379.59,224.14 L 379.06,227.64 L 377.59,230.29 L 375.1,232.02 L 371.68,232.89 L 367.53,233.12 L 363.0,233.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.7"/>
+  <path d="M 458.0,128.0 L 454.87,128.08 L 451.9,128.31 L 449.25,128.82 L 447.02,129.72 L 445.31,131.08 L 444.13,132.92 L 443.45,135.23 L 443.21,137.92 L 443.27,140.89 L 443.51,144.02 L 443.74,147.14 L 443.81,150.12 L 443.57,152.81 L 442.89,155.11 L 441.71,156.95 L 439.99,158.31 L 437.77,159.21 L 435.12,159.73 L 432.15,159.95 L 429.02,160.03 L 425.89,160.11 L 422.92,160.34 L 420.26,160.85 L 418.04,161.75 L 416.33,163.12 L 415.14,164.96 L 414.47,167.26 L 414.22,169.95 L 414.29,172.93 L 414.53,176.05 L 414.76,179.18 L 414.83,182.15 L 414.58,184.84 L 413.91,187.14 L 412.73,188.99 L 411.01,190.35 L 408.79,191.25 L 406.13,191.76 L 403.17,191.99 L 400.03,192.07 L 396.9,192.15 L 393.93,192.38 L 391.28,192.89 L 389.06,193.79 L 387.34,195.15 L 386.16,196.99 L 385.48,199.29 L 385.24,201.99 L 385.31,204.96 L 385.54,208.08 L 385.78,211.21 L 385.85,214.18 L 385.6,216.88 L 384.93,219.18 L 383.74,221.02 L 382.03,222.38 L 379.8,223.28 L 377.15,223.79 L 374.18,224.02 L 371.05,224.1 L 363.0,233.0" stroke="var(--hd-offense, #C97400)" fill="none" marker-end="url(#hd-arrow-o)" stroke-width="1.7"/>
   <line x1="418.0" y1="265.0" x2="388.0" y2="242.0" stroke="var(--hd-defense, #209CAD)" fill="none" marker-end="url(#hd-arrow-d)" stroke-width="1.9"/>
-  <line x1="394.0" y1="151.0" x2="457.0" y2="264.0" stroke="var(--hd-defense, #209CAD)" fill="none" marker-end="url(#hd-arrow-d)" stroke-width="1.9"/>
+  <line x1="382.0" y1="164.0" x2="457.0" y2="264.0" stroke="var(--hd-defense, #209CAD)" fill="none" marker-end="url(#hd-arrow-d)" stroke-width="1.9"/>
   <circle cx="458.0" cy="128.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
   <text x="458.0" y="128.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">1</text>
   <circle cx="475.25" cy="110.75" r="6.2" fill="#10242b" stroke="#fff" stroke-width="0.8"/>
@@ -23,9 +23,9 @@
   <text x="58.0" y="128.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">3</text>
   <circle cx="258.0" cy="33.0" r="15.0" fill="#F39F1E" stroke="var(--hd-offense, #C97400)" stroke-width="2.2"/>
   <text x="258.0" y="33.0" text-anchor="middle" dominant-baseline="central" font-size="19.0" font-weight="700" fill="#10242b">4</text>
-  <line x1="381.5" y1="138.5" x2="406.5" y2="163.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <line x1="381.5" y1="163.5" x2="406.5" y2="138.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="394.0" y="132.0" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x1</text>
+  <line x1="369.5" y1="151.5" x2="394.5" y2="176.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="369.5" y1="176.5" x2="394.5" y2="151.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="382.0" y="145.0" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x1</text>
   <line x1="405.5" y1="252.5" x2="430.5" y2="277.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
   <line x1="405.5" y1="277.5" x2="430.5" y2="252.5" stroke="var(--hd-defense, #209CAD)" stroke-width="2.6" stroke-linecap="round"/>
   <text x="418.0" y="246.0" text-anchor="middle" font-size="14.0" fill="var(--hd-defense-ink, #14717F)" font-weight="700" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x2</text>
