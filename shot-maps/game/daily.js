@@ -256,10 +256,13 @@
       ".m-daily .dorder{font-size:.85rem;color:var(--muted,#4b5563);margin:0 0 4px}",
       ".m-daily .dbar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;background:var(--card,#fff);border:1px solid var(--line,#d9dce1);border-radius:8px;padding:8px 12px;margin:0 0 10px;font-weight:600}",
       ".m-daily .dprac{color:#9a3412}",
-      ".m-daily .dmode{font-weight:700;margin:0 0 6px;scroll-margin-top:64px}",
+      ".m-daily .dmode{font-weight:700;margin:0 0 6px;scroll-margin-top:calc(var(--held,56px) + 8px)}",
       ".m-daily .dmode:focus{outline:none}",
       ".m-daily .dbig{font-size:1.15rem;margin:4px 0 10px}",
       ".m-daily .dbig:focus{outline:none}",
+      // the end screen: the score large, one mark a round, the share line under it (plan/PLAN_2026-12-31_games_then_look.md, A7)
+      ".m-daily .dend .dbig{margin:4px 0 8px;scroll-margin-top:6px;font-size:2rem;line-height:1.2;font-weight:700;color:var(--blue,#1D428A)}",
+      ".m-daily .dend .dbig b{font-size:2rem;line-height:1.2;color:var(--blue,#1D428A)}",
       ".m-daily .derr{color:#C8102E;font-weight:600}",
       ".m-daily table{width:100%;border-collapse:collapse;font-size:.88rem;margin:4px 0 8px}",
       ".m-daily td,.m-daily th{padding:4px 6px;border-bottom:1px solid var(--line,#d9dce1);text-align:left}",
@@ -394,6 +397,8 @@
     var lab = SM.h("span", { class: "dround" }), pts = SM.h("span", { class: "dpoints" });
     if (practice) bar.appendChild(SM.h("span", { class: "dprac" }, "Practice, not scored"));
     bar.appendChild(lab); bar.appendChild(pts);
+    // the bar's height, one line or two, for what sits under it: the round's title and Map Match's held names
+    if (window.ResizeObserver) new ResizeObserver(function () { ctx.root.style.setProperty("--held", Math.floor(bar.getBoundingClientRect().height) - 1 + "px"); }).observe(bar);
     var title = SM.h("p", { class: "dmode", tabindex: "-1" });
     var host = SM.h("div", { class: "dhost" });
     var nav = SM.h("div", { class: "gbar" });
@@ -411,7 +416,7 @@
       host.innerHTML = "";
       lab.textContent = "Round " + (i + 1) + " of " + ORDER.length + (lv ? " \u00b7 " + SM.levelName(lv) : "");
       title.textContent = m.title;
-      next.disabled = true;
+      next.disabled = true; SM.hold(nav, false);
       next.textContent = i === ORDER.length - 1 ? "See results" : "Next round";
       var el = SM.h("div", { class: "round" });
       host.appendChild(el);
@@ -430,7 +435,7 @@
           if (!practice) { outcome = save(rec); drop(RUN); }
         }
         showPoints();
-        next.disabled = false;
+        next.disabled = false; SM.hold(nav, true);
         // keyboard: Enter goes on to the next round, unless the game put focus on its own reveal; then Next is reached
         // by Tab after the reveal's own controls (Head to Head's two site links, for example). Never scroll, so the
         // reveal stays in view.
@@ -459,7 +464,7 @@
 
     showPoints();
     runRound();
-    try { title.focus(); } catch (e) {}
+    SM.toHeading(title);         // the first round starts at the top too, as the other four do (council 2026-12-31)
   }
 
   // the share line is plain text that wraps (an input would cut it off on a phone); Copy falls back to selecting it
@@ -523,6 +528,11 @@
     // from here), and the next Tab reaches Copy, not the page's tab bar
     var big = SM.h("p", { class: "dbig", tabindex: "-1" }, "<b class=\"dpts\">" + rec.points + " of " + rec.max + "</b> points");
     box.appendChild(big);
+    box.appendChild(SM.marks(results));
+    if (!practice && outcome !== "kept") {
+      box.appendChild(shareBox(rec));
+      if (outcome !== "saved") box.appendChild(SM.h("p", { class: "draft dunsaved" }, "This browser did not let the page save this result, so it is not kept on this device."));
+    }
     var t = SM.h("table", { class: "dbreak" });
     t.innerHTML = '<thead><tr><th>Round</th><th>Game</th><th class="n">Points</th></tr></thead>';
     var tb = SM.h("tbody");
@@ -533,10 +543,7 @@
     t.appendChild(tb);
     box.appendChild(t);
     var r = !ctx.pre && (practice || outcome === "kept") ? todays(ctx.date) : null;
-    if (!practice && outcome !== "kept") {
-      box.appendChild(shareBox(rec));
-      if (outcome !== "saved") box.appendChild(SM.h("p", { class: "draft dunsaved" }, "This browser did not let the page save this result, so it is not kept on this device."));
-    } else {
+    if (practice || outcome === "kept") {
       if (outcome === "kept") box.appendChild(SM.h("p", { class: "dkept" }, "This device already had a scored result for this puzzle, "
         + "from another tab or window, so this run is not saved. The first result is the one kept."));
       if (r) {

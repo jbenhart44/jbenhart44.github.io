@@ -72,34 +72,78 @@
     return best && best.warm.length ? { L: best.L, R: best.R, z: SM.pick(rng, best.warm), min: G.floor } : null;
   }
 
+  // The slider is drawn here so that its fill says what the guess says: nothing until it is moved, then from the middle to
+  // the thumb (plan/PLAN_2026-12-31_games_then_look.md, A3; the browser's own fill ran from the left player's end, so an
+  // untouched slider looked like an answer). --lo and --hi, the fill's two ends, are set in update(). The thumb is 26px and
+  // stays inside the track, so a value's center runs from 13px to 13px short of the far end (at()).
+  var TRACK = "height:8px;border-radius:4px;background:linear-gradient(#111827,#111827) 50% 50%/2px 100% no-repeat,"
+    + "linear-gradient(90deg,#d9dce1 var(--lo,50%),#1D428A var(--lo,50%),#1D428A var(--hi,50%),#d9dce1 var(--hi,50%))";
+  var THUMB = "width:26px;height:26px;box-sizing:border-box;border-radius:50%;background:#1D428A;border:3px solid #fff;box-shadow:0 0 0 1px #6b7280";
+  function at(v) { return "calc(13px + (100% - 26px) * " + (v + END) / (2 * END) + ")"; }
+
   function css() {
     if (document.getElementById("css-spot")) return;
     var s = document.createElement("style");
     s.id = "css-spot";
     s.textContent = [
       ".m-spot .sp-who{margin:0 0 6px;font-size:1rem}",
-      ".m-spot .sp-court{max-width:420px;margin:0 auto}",
+      ".m-spot .sp-court svg{max-width:420px;margin:0 auto}",
+      // a short phone: a smaller court, so the names, the court, the question, the slider and the button share the screen
+      // (2027-01-01: the question was under it). svh is the screen with the toolbars showing; vh for a browser without it
+      "@media (max-width:640px){.m-spot .sp-court svg{max-width:min(420px,max(220px,(100vh - 470px)*1.21));max-width:min(420px,max(220px,(100svh - 470px)*1.21))}}",
       ".m-spot .sp-where{margin:6px 0 2px;text-align:center}",
       ".m-spot .sp-slide{max-width:520px;margin:0 auto}",
       ".m-spot .sp-q{display:block;font-weight:600;margin:0 0 2px}",
       ".m-spot .sp-unit{font-size:.85rem;color:var(--muted,#4b5563);margin:0 0 6px}",
-      ".m-spot .sp-range{display:block;width:100%;margin:4px 0;accent-color:#1D428A}",
+      ".m-spot .sp-rail{position:relative;margin:19px 0 4px}",   // room above for the true gap's marker, clear of the thumb
+      ".m-spot .sp-range{display:block;width:100%;height:28px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}",
+      ".m-spot .sp-range:disabled{opacity:1;cursor:default}",
+      ".m-spot .sp-range:focus-visible{outline:2px solid var(--blue,#1D428A);outline-offset:2px;border-radius:6px}",
+      // one rule an engine: a selector list that names the other engine's part is thrown away whole
+      ".m-spot .sp-range::-webkit-slider-runnable-track{" + TRACK + "}",
+      ".m-spot .sp-range::-moz-range-track{" + TRACK + "}",
+      ".m-spot .sp-range::-webkit-slider-thumb{-webkit-appearance:none;" + THUMB + ";margin-top:-9px}",
+      ".m-spot .sp-range::-moz-range-thumb{" + THUMB + "}",
       ".m-spot .sp-ends{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;font-size:.85rem;color:var(--muted,#4b5563)}",
-      ".m-spot .sp-ends span{min-width:0;overflow-wrap:break-word}",
-      ".m-spot .sp-ends span:last-child{text-align:right}",
+      ".m-spot .sp-ends>span{min-width:0;overflow-wrap:break-word}",
+      ".m-spot .sp-ends>span:last-child{text-align:right}",
+      // the name leaned toward turns bold. Its bold copy always holds the space, unseen, so nothing moves under a finger
+      // when the slider crosses the middle and a name would wrap
+      ".m-spot .sp-end{display:grid}",
+      ".m-spot .sp-end>span,.m-spot .sp-end::after{grid-area:1/1;min-width:0;overflow-wrap:break-word}",
+      ".m-spot .sp-end::after{content:attr(data-n);font-weight:700;visibility:hidden}",
+      ".m-spot .sp-end.lean>span{font-weight:700;color:var(--ink,#111827)}",
       ".m-spot .sp-live{font-weight:700;margin:6px 0 10px;min-height:2.8em}",
-      ".m-spot .sp-reveal{margin-top:12px;border-top:1px solid var(--line,#d9dce1);padding-top:10px}",
+      // after Lock: the used button goes, and the true gap stands on the same rail as the guess (plan A6). The two sentences
+      // below carry the same two signs, so they are its key
+      ".m-spot.is-done .sp-slide .gbtn{display:none}",
+      ".m-spot.is-done .sp-live{min-height:0;margin-bottom:0}",
+      // the boldest name is then the truth: the better shooter's turns green, and the guess goes plain (it read as the winner)
+      ".m-spot.is-done .sp-live,.m-spot.is-done .sp-end.lean>span{font-weight:400;color:var(--muted,#4b5563)}",
+      ".m-spot.is-done .sp-end.truth>span{font-weight:700;color:#166534}",
+      ".m-spot .sp-true{position:absolute;top:-12px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:13px solid #166534;transform:translateX(-9px)}",
+      ".m-spot .sp-gap::before{content:\"\";display:inline-block;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid #166534;margin-right:7px}",
+      ".m-spot .sp-guess::before{content:\"\";display:inline-block;width:14px;height:14px;border-radius:50%;background:#1D428A;margin-right:7px;vertical-align:-2px}",
+      ".m-spot .sp-reveal{margin-top:10px}",
       ".m-spot .sp-reveal p{margin:4px 0}",
       ".m-spot .sp-t{table-layout:fixed;margin:8px 0}",
-      ".m-spot .sp-t .sp-c0{width:30%}",
-      ".m-spot .sp-t th,.m-spot .sp-t td{overflow-wrap:break-word;hyphens:auto;padding:6px 4px}",
+      // no name or word breaks across two lines on a phone (WEB-63; tests/browser/phone_checks.py PH14): hyphens:auto made
+      // "Hamil-ton" and "at-tempts", so the label column gives up a little width and a narrow phone gets smaller names
+      ".m-spot .sp-t .sp-c0{width:27%}",
+      ".m-spot .sp-t th,.m-spot .sp-t td{overflow-wrap:break-word;-webkit-hyphens:manual;hyphens:manual;padding:6px 3px}",
       ".m-spot .sp-t thead th{font-size:.8rem;line-height:1.3}",
+      "@media (max-width:400px){.m-spot .sp-t thead th{font-size:.74rem}}",
       ".m-spot .sp-t thead small{font-weight:400;color:var(--muted,#4b5563)}",
       ".m-spot .sp-colors{font-size:.85rem;color:var(--muted,#4b5563)}",
-      ".m-spot .sp-maps{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}",
+      // the two maps side by side, lined up at the bottom under names of any length, so the same area can be compared (2027-01-01)
+      ".m-spot .sp-maps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:8px;margin-top:10px}",
       ".m-spot .sp-maps figure{margin:0;min-width:0}",
+      ".m-spot .sp-ssn{white-space:nowrap}",   // "(2024-25)" never breaks at its hyphen
       ".m-spot .sp-maps figcaption{font-size:.9rem;font-weight:700;color:var(--ink,#111827);margin-bottom:4px}",
-      "@media (min-width:641px){.m-spot .sp-maps{grid-template-columns:1fr 1fr}}"
+      // a computer: the court beside the question, then the answer beside the court; the two maps under both (2027-01-01)
+      "@media (min-width:900px){.m-spot{display:grid;grid-template-columns:minmax(0,520px) minmax(0,480px);grid-template-rows:repeat(3,auto) 1fr;column-gap:32px}"
+        + ".m-spot .g-rules,.m-spot .sp-more{grid-column:1/-1}.m-spot .sp-court{grid-area:2/1/span 3}.m-spot .sp-court svg{max-width:520px}"
+        + ".m-spot .sp-who,.m-spot .sp-slide,.m-spot .sp-reveal{grid-column:2}.m-spot .sp-slide{width:100%;margin:0}}"
     ].join("\n");
     document.head.appendChild(s);
   }
@@ -145,8 +189,8 @@
       "FG% uses every shot NBA.com put in this zone that season (" + pick.min + " or more each), with no era adjustment. The shading shows where most of those shots land."
     ]));
     root.appendChild(SM.h("p", { class: "sp-who" }, "<b>" + SM.esc(SM.name(L)) + "</b> vs <b>" + SM.esc(SM.name(R)) + "</b>"));
-    root.appendChild(SM.h("div", { class: "sp-court" }, SM.map(null, { blank: true, shade: area, label: "Court with the area shaded: " + where })));
-    root.appendChild(SM.h("p", { class: "sp-where" }, "The shaded area: <b>" + SM.esc(where) + "</b>"));
+    root.appendChild(SM.h("div", { class: "sp-court" }, SM.map(null, { blank: true, shade: area, label: "Court with the area shaded: " + where })
+      + "<p class=\"sp-where\">The shaded area: <b>" + SM.esc(where) + "</b></p>"));
     var slide = SM.h("div", { class: "sp-slide" });
     root.appendChild(slide);
     slide.appendChild(SM.h("label", { class: "sp-q", for: id }, SM.esc(question(z))));
@@ -154,14 +198,22 @@
       "Better means a higher field-goal percentage (FG%) from this area. The slider counts FG% points."));
     var input = SM.h("input", { type: "range", class: "sp-range", id: id, min: String(-END), max: String(END), step: "1", value: "0",
       "aria-valuetext": "Even", "aria-describedby": id + "-unit" });
-    slide.appendChild(input);
-    slide.appendChild(SM.h("div", { class: "sp-ends" }, "<span>" + nL + "</span><span>even</span><span>" + nR + "</span>"));
+    var rail = SM.h("div", { class: "sp-rail" });
+    rail.appendChild(input);
+    slide.appendChild(rail);
+    function side(n) { return "<span class=\"sp-end\" data-n=\"" + n + "\"><span>" + n + "</span></span>"; }
+    var ends = SM.h("div", { class: "sp-ends" }, side(nL) + "<span>even</span>" + side(nR));
+    slide.appendChild(ends);
     var live = SM.h("p", { class: "sp-live", "aria-live": "polite" }, "Even");
     slide.appendChild(live);
     function update() {
       var v = parseInt(input.value, 10) || 0;
       live.textContent = words(v);
       input.setAttribute("aria-valuetext", words(v));
+      input.style.setProperty("--lo", v < 0 ? at(v) : "50%");
+      input.style.setProperty("--hi", v > 0 ? at(v) : "50%");
+      ends.firstChild.classList.toggle("lean", v < 0);
+      ends.lastChild.classList.toggle("lean", v > 0);
     }
     input.addEventListener("input", update);
     input.addEventListener("change", update);
@@ -170,11 +222,23 @@
       answered = true;
       var g = Math.max(-END, Math.min(END, parseInt(input.value, 10) || 0));
       input.disabled = true; lock.disabled = true;
+      root.classList.add("is-done");
+      var truth = SM.h("span", { class: "sp-true", "aria-hidden": "true" });
+      truth.style.left = at(Math.max(-END, Math.min(END, gapT / 10)));   // held at an end when the gap is past 30
+      rail.appendChild(truth);
+      if (gapT) (gapT > 0 ? ends.lastChild : ends.firstChild).classList.add("truth");
       var sc = score(gapT, g);
       root.setAttribute("data-gap", String(gapT));
       root.setAttribute("data-guess", String(g));
       reveal(sc, g);
       done({ correct: sc.n, total: 2, detail: "Hot Spot, " + where + ": " + gapWords() + ". Guess: " + words(g) + "." });
+    });
+    // the button waits for the slider (Jake, 2026-12-31: "Lock in guess waits until the slider moves"). A tap on the knob
+    // where it stands, or a key on it, is a guess of Even. pointerup, not pointerdown: a finger that lands on the slider
+    // and scrolls the page sends pointerdown and then pointercancel, and has guessed nothing
+    lock.disabled = true;
+    ["input", "change", "pointerup", "keydown"].forEach(function (t) {
+      input.addEventListener(t, function (e) { if (!answered && e.key !== "Tab" && e.key !== "Shift") lock.disabled = false; });
     });
     slide.appendChild(lock);
     function gapWords() {
@@ -204,11 +268,11 @@
       function head(e) { return "<th scope=\"col\">" + SM.esc(e.P.n) + " <br><small>(" + SM.esc(e.s) + ")</small></th>"; }
       function fig(e) {
         // the caption links his map on the site (plan 2026-10-20_173559, Phase 1): the same words, now a way into the maps
-        return "<figure><figcaption>" + SM.link(SM.mapHref(e), SM.esc(SM.name(e))) + "</figcaption>"
+        return "<figure><figcaption>" + SM.link(SM.mapHref(e), SM.esc(e.P.n) + " <span class=\"sp-ssn\">(" + SM.esc(e.s) + ")</span>") + "</figcaption>"
           + SM.map(e, { outline: area, label: SM.name(e) + ", area outlined" }) + "</figure>";
       }
       var box = SM.h("div", { class: "sp-reveal" },
-        "<p class=\"sp-res\" tabindex=\"-1\"><span class=\"" + cls + "\">" + sc.n + " of 2</span>: " + verdict + "</p>"
+        "<p class=\"sp-res " + SM.res(sc.n, 2) + "\" tabindex=\"-1\"><span class=\"" + cls + "\">" + sc.n + " of 2</span>: " + verdict + "</p>"
         + "<p class=\"sp-guess\">Your guess: " + SM.esc(words(g)) + ".</p>"
         + "<p class=\"sp-gap\">True gap: " + SM.esc(gapWords()) + ".</p>"
         + "<table class=\"sp-t\"><colgroup><col class=\"sp-c0\"><col><col></colgroup><thead><tr><th scope=\"col\">"
@@ -216,13 +280,12 @@
         + row("FG%", pct(tL), pct(tR))
         + row("Makes of attempts", sL.pm + " of " + sL.pa, sR.pm + " of " + sR.pa)
         + row("League FG%, that season", pct(tlg), pct(trg))
-        + "</tbody></table>"
-        + "<div class=\"sp-maps\">" + fig(L) + fig(R) + "</div>"
+        + "</tbody></table>");
+      var more = SM.h("div", { class: "sp-more" }, "<div class=\"sp-maps\">" + fig(L) + fig(R) + "</div>"
         + "<p class=\"sp-colors\">Map colors compare each player with that season's league at each spot: red is above the league, blue is below. The gap above uses raw FG% over the whole area, so the colors can point the other way.</p>"
         + (flip ? "<p class=\"sp-flip\">Against each season's league the order flips here: " + rel(L, tL, tlg) + ", and " + rel(R, tR, trg) + ".</p>" : ""));
-      root.appendChild(box);
-      var res = box.querySelector(".sp-res");
-      if (res && res.focus) res.focus();
+      root.appendChild(box); root.appendChild(more);
+      SM.toResult(box.querySelector(".sp-res"));
     }
 
     // Keyboard: after "Next round" the focused button is disabled and the old round is removed, so focus falls out of

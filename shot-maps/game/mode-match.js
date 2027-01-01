@@ -111,6 +111,16 @@
     ".m-match .mm-names .gbtn[aria-pressed=\"true\"]{box-shadow:0 0 0 3px #fff,0 0 0 6px #111827}",
     // after the answer the name buttons carry the true map, so they stay full strength rather than the faded look
     ".m-match .mm-names .gbtn:disabled{opacity:1}",
+    // and they drop their team colors, as Head to Head's and Guess the Hooper's do: a green name read as right and a red one
+    // as wrong (phone review 2026-12-31). The logos stay; a swipe that starts on one scrolls again
+    ".m-match .mm-names .gbtn.tbtn:disabled{background:#fff;color:var(--ink,#111827);border-color:var(--line,#d9dce1);touch-action:auto;cursor:default}",
+    // a phone: the names come along as you scroll, so one is always in reach of the map you are looking at (Jake, 2027-01-01,
+    // "yes do that for me right now"); by the second map they had left the screen, 12 of 12 rounds. They let go after Check.
+    // --held is the height of the Daily's own bar (daily.js), which they sit under
+    "@media (max-width:640px){.m-match .mm-names{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px -2px 6px;padding:6px 2px}"
+      + ".m-match .mm-names .gbtn{width:100%;min-width:0 !important;padding:6px 7px;gap:6px;font-size:.86rem;line-height:1.25}"
+      + ".m-match:not(.is-done) .mm-names{position:sticky;top:var(--held,0px);z-index:1;background:var(--card,#fff);box-shadow:0 8px 14px -8px rgba(17,24,39,.25)}"
+      + ".m-match .mm-cap,.m-match .mm-sel select{scroll-margin-top:calc(var(--held,0px) + 140px)}}",
     ".m-match .mm-maps{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}",
     "@media (min-width:641px){.m-match .mm-maps{grid-template-columns:repeat(2,minmax(0,1fr))}}",
     "@media (min-width:900px){.m-match .mm-maps.mm-n3{grid-template-columns:repeat(3,minmax(0,1fr))}}",
@@ -120,6 +130,8 @@
     // dragging a name onto a map (Jake, 2026-10-21): the name can be grabbed, the map under it is outlined, and a copy of
     // the name follows the pointer. touch-action:none on the names only, so a page scroll still starts anywhere else
     ".m-match .mm-names .mm-name{cursor:grab;touch-action:none}",
+    // the logo lets the press through to its name: Chrome on a computer dragged the picture instead (2027-01-01, live since 21 October)
+    ".m-match .mm-names .mm-name img{pointer-events:none}",
     ".m-match .mm-card.mm-drop{border-color:#C8102E;box-shadow:0 0 0 3px #f4b6c0}",
     ".m-match .mm-ghost{position:fixed;z-index:50;pointer-events:none;opacity:.92;margin:0;box-shadow:0 6px 16px rgba(0,0,0,.25)}",
     ".m-match .mm-cap{display:block;width:100%;text-align:left;margin:0 0 6px;white-space:normal}",
@@ -132,8 +144,12 @@
     ".m-match .mm-link{font-size:.8rem;margin:2px 0 0}",
     ".m-match .mm-result{font-size:1rem;margin:10px 0 4px}",
     ".m-match .mm-who{margin:6px 0;padding-left:1.2em;font-size:.88rem}",
-    ".m-match table.mm-facts{width:100%;table-layout:fixed;font-size:.82rem;margin:6px 0}",
-    ".m-match table.mm-facts th,.m-match table.mm-facts td{padding:4px 5px;overflow-wrap:break-word;vertical-align:top}",
+    // each column is as wide as its longest word, so no label breaks mid-word ("percentag-e" on a phone until 2026-12-31;
+    // tests/browser/phone_checks.py PH14); a round too wide for a phone scrolls inside its own box, never the page
+    ".m-match .mm-tbl{overflow-x:auto}",
+    ".m-match table.mm-facts{width:100%;font-size:.82rem;margin:6px 0}",
+    ".m-match table.mm-facts th,.m-match table.mm-facts td{padding:4px 5px;overflow-wrap:normal;vertical-align:top}",
+    "@media (max-width:400px){.m-match table.mm-facts{font-size:.78rem}.m-match table.mm-facts th,.m-match table.mm-facts td{padding:4px 3px}}",
     ".m-match table.mm-facts td{text-align:right;font-weight:600}",
     ".m-match table.mm-facts thead th{text-align:right;white-space:nowrap}",
     ".m-match table.mm-facts tbody th{font-weight:400;color:var(--muted,#4b5563)}",
@@ -201,11 +217,14 @@
       return c ? cards.indexOf(c) : -1;
     }
     function draggable(b, i) {
-      var start = null, ghost = null, over = -1, at = null, timer = null;
-      // while the pointer rests near the top or bottom of the screen the page keeps scrolling, as a finger expects
+      var start = null, ghost = null, over = -1, at = null, timer = null, away = false;
+      // while the pointer rests near the top or bottom of the screen the page keeps scrolling, as a finger expects. On a
+      // phone the names themselves are held at the top: the top edge starts under them, and only once the drag has left them
+      // (away), or the page would slide the moment a name was touched
+      function under() { var r = b.parentNode.getBoundingClientRect(); return r.top < 90 ? r.bottom : 0; }
       function edgeScroll() {
         if (!at) return;
-        var edge = 56, dy = at.y < edge ? -14 : at.y > window.innerHeight - edge ? 14 : 0;
+        var edge = 56, top = Math.max(edge, under()), dy = away && at.y < top ? -14 : at.y > window.innerHeight - edge ? 14 : 0;
         if (dy) { window.scrollBy(0, dy); mark(cardAt(at.x, at.y)); }
       }
       function mark(k) {
@@ -227,6 +246,7 @@
       b.addEventListener("pointerdown", function (e) {
         if (answered || (e.button && e.button !== 0)) return;
         start = { x: e.clientX, y: e.clientY, id: e.pointerId, moving: false };
+        away = false;
         listen(true);
       });
       function move(e) {
@@ -245,6 +265,7 @@
         ghost.style.top = (e.clientY - ghost.offsetHeight / 2) + "px";
         mark(cardAt(e.clientX, e.clientY));
         at = { x: e.clientX, y: e.clientY };
+        if (at.y > under()) away = true;
         if (!timer) timer = setInterval(edgeScroll, 16);
       }
       function end(drop) {
@@ -306,7 +327,15 @@
       board.appendChild(bar);
       out = SM.h("div", { class: "mm-out" });
       board.appendChild(out);
+      reserve();
       refresh();
+    }
+
+    // each name takes the room it needs with its map's number beside it, so placing one never moves another
+    function reserve() {
+      names.forEach(function (b, j) { SM.setLabel(b, nm(L.names[j]) + " (Map " + n + ")"); });
+      var wide = names.map(function (b) { return Math.ceil(b.getBoundingClientRect().width); }), tall = Math.max.apply(null, names.map(function (b) { return b.offsetHeight; }));
+      names.forEach(function (b, j) { b.style.minWidth = wide[j] + "px"; b.style.minHeight = Math.max(44, tall) + "px"; });
     }
 
     // put name i on map k; a name already on another map moves there in exchange, so no name is ever on two maps
@@ -318,7 +347,17 @@
     }
     function place(k) {
       if (answered) return;
-      if (armed < 0) { hint.textContent = "Choose a name first, then its map."; return; }
+      if (armed < 0) {
+        refresh();
+        hint.textContent = "Choose a name first, then its map.";
+        // on the tapped map too, until the next tap: at the third map the line above them all stood 849 px over the screen
+        // (2027-01-01). The button comes out from under the held names if they cover it. A map with a name keeps it
+        if (assign[k] < 0) {
+          caps[k].textContent = hint.textContent;
+          try { caps[k].scrollIntoView({ block: "nearest" }); } catch (e) {}
+        }
+        return;
+      }
       set(k, armed);
     }
     function ready() {
@@ -348,6 +387,8 @@
       answered = true;
       var right = 0, parts = [];
       checkBtn.disabled = true;
+      root.classList.add("is-done");
+      checkBtn.parentNode.style.display = "none";   // nothing left to check (Jake, 2026-12-31: "Yes, hide it"); .gbar is flex, so not [hidden]
       mapsBox.className = "mm-maps mm-n" + n;
       // each name button now says which map is truly that player's, so no guess is left on screen as a statement
       names.forEach(function (b, j) {
@@ -369,7 +410,7 @@
       }
       hint.textContent = "";
       var correct = right === n ? 1 : 0;
-      out.appendChild(SM.h("p", { class: "mm-result" }, correct ? '<span class="ok">Right: every map matched.</span>'
+      out.appendChild(SM.h("p", { class: "mm-result " + SM.res(correct, 1) }, correct ? '<span class="ok">Right: every map matched.</span>'
         : '<span class="no">Not this time: ' + right + " of " + n + " maps right.</span>"));
       // the facts that tell the maps apart, in map order; the names sit in a list above the table, so a narrow column
       // never has to break a long name

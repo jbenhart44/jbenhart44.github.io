@@ -101,17 +101,20 @@
 
   var CSS = [
     ".m-h2h .h2h-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin:0 0 8px}",
-    ".m-h2h .h2h-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}",
-    "@media (min-width:641px){.m-h2h .h2h-cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}",
+    // the two cards side by side at every width, each over its own column of buttons (2027-01-01: on a phone they stood one under
+    // the other). Each shares its five rows with the other, so the two map buttons line up under a team name of any length
+    ".m-h2h .h2h-cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 8px}",
     ".m-h2h .h2h-card{border:1px solid var(--line,#d9dce1);border-radius:8px;padding:10px;min-width:0;background:var(--card,#fff)}",
     ".m-h2h .h2h-card h3{margin:0 0 2px;font-size:1.05rem;overflow-wrap:anywhere}",
     ".m-h2h .h2h-meta{margin:0 0 4px;color:var(--muted,#4b5563);font-size:.9rem}",
     // team colors (Jake, 2026-10-11): a stripe on each card, the team line under it, and each pick button edged in its
     // player's team color and filled with it when chosen; the answer styling (is-done) still overrides by plain CSS
-    ".m-h2h .h2h-card{border-top:6px solid var(--tc,#d9dce1)}",
+    ".m-h2h .h2h-card{border-top:6px solid var(--tc,#d9dce1);display:grid;grid-row:span 5;grid-template-rows:subgrid}",
+    ".m-h2h .h2h-maptog{justify-self:start}",
     ".m-h2h .h2h-team{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:.88rem;font-weight:600}",
     ".m-h2h .h2h-team .tlogo-wrap{border:1px solid var(--line,#d9dce1)}",
     ".m-h2h .h2h-map{margin-top:8px}",
+    "@media (max-width:640px){.m-h2h .h2h-card{padding:8px}.m-h2h .h2h-card h3{font-size:.95rem}.m-h2h .h2h-meta{font-size:.8rem}.m-h2h .h2h-team{font-size:.76rem}.m-h2h .h2h-maptog{justify-self:stretch}}",
     ".m-h2h .h2h-key{margin:8px 0 0}",
     ".m-h2h .h2h-key .legend{margin:0 0 2px;font-size:.85rem}",
     ".m-h2h .h2h-rows{list-style:none;padding:0;margin:12px 0 4px}",
@@ -126,8 +129,12 @@
     ".m-h2h .h2h-pick{border-left:6px solid var(--tc,#1D428A)}",
     ".m-h2h .h2h-pick[aria-pressed=\"true\"]{background:var(--tc,#1D428A);color:var(--ti,#fff);border-color:var(--tb,#1D428A);box-shadow:0 0 0 2px #111827}",
     ".m-h2h .h2h-pick[aria-disabled=\"true\"]{cursor:default}",
-    ".m-h2h.is-done .h2h-pick{background:var(--card,#fff);color:var(--ink,#111827);border-color:var(--line,#d9dce1)}",
-    ".m-h2h.is-done .h2h-pick.is-lead{border:2px solid #166534}",
+    // after Check the heaviest mark is the truth: the leader green, a wrong pick red, and the pick's dark ring gone, which
+    // read as the winner (plan/PLAN_2026-12-31_games_then_look.md, A2)
+    ".m-h2h.is-done .h2h-pick{background:var(--card,#fff);color:var(--ink,#111827);border-color:var(--line,#d9dce1);border-left-width:1px;box-shadow:none}",
+    ".m-h2h.is-done .h2h-pick.is-lead{border:2px solid #166534;background:#f0fdf4}",
+    ".m-h2h.is-done .h2h-pick.is-miss{border:2px solid #C8102E;background:#fef2f2}",
+    ".m-h2h.is-done .h2h-check{display:none}",   // nothing left to check (Jake, 2026-12-31: "Yes, hide it")
     ".m-h2h .h2h-val{display:block;font-size:1.3rem;font-weight:700;margin:2px 0}",
     ".m-h2h .h2h-badge{display:inline-block;font-size:.75rem;font-weight:700;border-radius:4px;padding:1px 6px;margin:2px 2px 0}",
     ".m-h2h .h2h-badge.lead{background:#166534;color:#fff}",
@@ -135,7 +142,8 @@
     ".m-h2h .h2h-badge.no{background:#fee2e2;color:#C8102E}",
     ".m-h2h .h2h-verdict{font-weight:700;margin-left:6px}",
     ".m-h2h .h2h-left{color:var(--muted,#4b5563)}",
-    ".m-h2h .h2h-out{margin:10px 0 0;padding:10px;border-radius:6px;background:var(--gray,#f2f3f5)}",
+    ".m-h2h .h2h-out{margin:10px 0 0}",
+    ".m-h2h .h2h-out:focus:not(:focus-visible){outline:none}",
     ".m-h2h .h2h-out p{margin:0 0 4px}",
     ".m-h2h .h2h-out a{overflow-wrap:anywhere}"
   ].join("\n");
@@ -249,6 +257,7 @@
         r.btns.forEach(function (b, i) {
           b.setAttribute("aria-disabled", "true");
           if (i === lead) b.className += " is-lead";
+          if (i === pick && !ok) b.className += " is-miss";
           // name, then the season on its own line, so a phone never breaks "2003-04" at its hyphen
           b.innerHTML = '<small>' + SM.esc(A[i].P.n) + ",<br>" + SM.esc(A[i].s) + "</small>"
             + '<span class="h2h-val">' + SM.esc(SM.stat(A[i], k)) + "</span>"
@@ -270,11 +279,11 @@
           + '" target="_blank" rel="noopener">' + SM.esc(e.P.n + ", " + e.s) + "</a>";
       }).join(" and ");
       var note = skipNote(R.skipped);
-      out.innerHTML = '<p class="gscore">You got ' + right + " of " + N + " right.</p>"
+      out.innerHTML = '<p class="gscore ' + SM.res(right, N) + '">You got ' + right + " of " + N + " right.</p>"
         + (note ? '<p class="h2h-skipnote">' + SM.esc(note) + "</p>" : "")
         + "<p>Check these numbers on the site: " + links + ".</p>";
       out.hidden = false;
-      try { out.focus(); } catch (e) {}
+      SM.toResult(out);                 // done() brings it into view, above Next round (shared.js SM.hold)
       done({ correct: right, total: N, detail: { pair: A.map(function (e) { return { p: e.P.p, y: e.y }; }), rows: detail,
         skipped: R.skipped.map(function (s) { return { k: s.k, why: s.why }; }) } });
     }

@@ -226,5 +226,28 @@
     var label = b.querySelector(".tname");
     if (label) label.textContent = text; else b.textContent = text;
   };
+  // --- the look of an answer (plan/PLAN_2026-12-31_games_then_look.md, A5 and A7) ---
+  // One scale for every game: "full" points, "part" of them, or "none"; "" for a round that offered none (0 of 0), which is
+  // not the player's miss. SM.res puts a game's result line in the shared box (index.html .res) and SM.marks draws one mark
+  // a round for the end screens, where the table beside them says the same in words. Looks only: no word, no point changes.
+  SM.grade = function (correct, total) { return !(total > 0) ? "" : correct >= total ? "full" : correct > 0 ? "part" : "none"; };
+  SM.res = function (correct, total) { var g = SM.grade(correct, total); return "res" + (g ? " r-" + g : ""); };
+  // after an answer: the bar with the score and Next round stays on the screen (index.html .gbar.held), and the result comes into
+  // view above it, moving the page only if it must (2027-01-01). --bar is the room the bar takes, measured, as large text makes
+  // it taller. "fresh": for half a second Next round takes no tap, as the bar can come up under the finger that just answered,
+  // and its second tap threw the answer away. The keyboard is not held back
+  SM.hold = function (bar, on) {
+    bar.classList.toggle("held", on); bar.classList.toggle("fresh", on);
+    if (!on) return;
+    setTimeout(function () { bar.classList.remove("fresh"); }, 500);
+    bar.parentNode.style.setProperty("--bar", bar.offsetHeight + 12 + "px");
+    var res = bar.parentNode.querySelector(".round .h2h-out,.round .res");
+    try { res.scrollIntoView({ block: "nearest" }); } catch (e) {}   // focus() alone did not scroll to it in WebKit
+  };
+  SM.toResult = function (el) { try { el.focus({ preventScroll: true }); } catch (e) {} };
+  SM.marks = function (results) {
+    return SM.h("div", { class: "marks", "aria-hidden": "true" },
+      results.map(function (r) { return '<i class="' + SM.grade(r.correct, r.total) + '"></i>'; }).join(""));
+  };
   SM.button = function (text, cls, onclick) { var b = SM.h("button", { type: "button", class: "gbtn " + (cls || "") }); b.textContent = text; b.addEventListener("click", onclick); return b; };
 })();

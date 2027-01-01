@@ -5,8 +5,8 @@
 // the mystery. The page shows a closed RULES box, the season and the mystery's stat line (the nine stats in LINE, a ""
 // value skipped), with the name hidden, then the mystery's shot map, unnamed, then four name buttons. The map is always
 // shown (Jake, 2026-10-10: "always give the map for the gues the player"): right = 2, wrong = 0; total is always 2.
-// The reveal puts all four stat lines side by side (rows = the stats shown, columns = the four names in button order),
-// marks the mystery's column and, after a wrong answer, the picked column, and draws the mystery's map with its name.
+// The reveal names the map where it stands, and puts all four stat lines side by side (rows = the stats shown, columns =
+// the four names in button order), marking the mystery's column and, after a wrong answer, the picked column.
 //
 // Every number on screen is a GAME string, printed as is. Nothing here computes a statistic. GAME is read, never
 // written. Test: tests/js/mockups/test_mystery.mjs
@@ -37,10 +37,20 @@
     ".m-mystery .mline{margin-bottom:10px}",
     ".m-mystery .mopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:620px}",
     ".m-mystery .mopts .gbtn{width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left;justify-content:flex-start;line-height:1.3}",
-    ".m-mystery .mopts .gbtn:disabled{opacity:.45}",
+    // after the answer the two names nobody asked about are plain and still read, as in Map Match
+    ".m-mystery .mopts .gbtn:disabled{opacity:1;background:#fff;color:#4b5563;border-color:var(--line,#d9dce1)}",
+    // no name breaks mid-word on a phone (WEB-63; tests/browser/phone_checks.py PH14): since the logos came in (2026-10-11)
+    // "Stackhouse" and "Antetokounmpo" did, so a phone's buttons are a little tighter
+    "@media (max-width:480px){.m-mystery .mopts .gbtn{padding:8px 7px;gap:6px;font-size:.88rem}"
+      + ".m-mystery .mopts .tlogo-wrap{width:22px;height:22px;flex-basis:22px}.m-mystery .mopts .tlogo{width:17px;height:17px}}",
+    "@media (max-width:380px){.m-mystery .mopts .gbtn{padding:8px 5px;gap:5px;font-size:.82rem}}",
     // a phone: a tighter stat line, so the shot map starts on the first screen (council 2026-10-11)
-    "@media (max-width:640px){.m-mystery .mline{gap:4px;margin:6px 0 8px}.m-mystery .mline .bc-cell{padding:3px 4px}"
+    "@media (max-width:640px){.m-mystery .mline{gap:4px;margin:4px 0 6px}.m-mystery .mline .bc-cell{padding:2px 4px;line-height:1.2}"
       + ".m-mystery .mline .bc-cell b{font-size:1rem}.m-mystery .mline .bc-cell small{font-size:.66rem}}",
+    // and the four names stay at the bottom of the screen until one is picked (Jake, 2026-12-31: "Guess the Hooper keeps its
+    // four names on the phone screen"): they stood 902 px down the page, under the stats and the map they are judged by
+    "@media (max-width:640px){.m-mystery:not(.is-done) .mopts{position:sticky;bottom:0;z-index:2;background:var(--card,#fff);"
+      + "margin:0 -2px;gap:6px;padding:6px 2px;box-shadow:0 -8px 14px -8px rgba(17,24,39,.25)}}",
     ".m-mystery .mopts .gbtn.is-key{opacity:1;background:#dcfce7;border-color:#166534;color:#14532d}",
     ".m-mystery .mopts .gbtn.is-wrong{opacity:1;background:#fee2e2;border-color:#C8102E;color:#7f1d1d}",
     ".m-mystery .mapbox{max-width:520px;margin:10px 0 0}",
@@ -62,14 +72,18 @@
     ".m-mystery table.mt th[scope=row],.m-mystery table.mt thead th:first-child{text-align:left;width:3.7em;color:var(--muted,#4b5563);white-space:nowrap}",
     ".m-mystery table.mt td{font-weight:700}",
     ".m-mystery table.mt td.na{font-weight:400;color:var(--muted,#4b5563)}",
-    ".m-mystery table.mt .mys{background:#fef3c7}",
+    ".m-mystery table.mt .mys{background:#dcfce7}",   // the answer's column in the color of a right answer
     ".m-mystery table.mt thead th.you{background:#fee2e2}",
-    ".m-mystery table.mt .tag{display:block;font-size:.66rem;font-weight:700;letter-spacing:.02em;color:var(--red,#C8102E)}",
+    ".m-mystery table.mt .tag{display:block;font-size:.66rem;font-weight:700;letter-spacing:.02em;color:#166534}",
     ".m-mystery table.mt .tag.you{color:#7f1d1d;font-style:italic}",
     // a phone: smaller headers and cells, so a round with a long surname fits more often without the sideways scroll
     "@media (max-width:400px){.m-mystery table.mt thead th{font-size:.66rem}.m-mystery table.mt th,.m-mystery table.mt td{padding:4px 2px}"
       + ".m-mystery table.mt td{font-size:.76rem}.m-mystery table.mt th[scope=row],.m-mystery table.mt thead th:first-child{width:auto}}",
-    ".m-mystery .draft{font-size:.78rem;color:var(--muted,#4b5563);margin:12px 0 0}"
+    ".m-mystery .draft{font-size:.78rem;color:var(--muted,#4b5563);margin:12px 0 0}",
+    // a computer: the map beside the stats, the names and, once answered, the verdict and the table (2027-01-01: the right half
+    // stood empty and the names were under the screen). The last row takes up the difference in height, so none of them spreads
+    "@media (min-width:900px){.m-mystery{display:grid;grid-template-columns:minmax(0,520px) minmax(0,560px);grid-template-rows:repeat(4,auto) 1fr;column-gap:24px}"
+      + ".m-mystery>*{grid-column:1}.m-mystery .mapbox{grid-area:1/2/span 5;max-width:none;margin:0}.m-mystery .mline{max-width:none}}"
   ].join("\n");
 
   function css() {
@@ -122,9 +136,7 @@
       root.appendChild(opts);
 
       var reveal = SM.h("div", { class: "reveal" });
-      var mapbox = SM.h("div", { class: "mapbox" });
       root.appendChild(reveal);
-      root.appendChild(mapbox);
       el.appendChild(root);
 
       // tabindex -1: focus can be moved here by the script (which scrolls it into view), but Tab never stops here
@@ -140,13 +152,15 @@
       function answer(i) {
         if (over) return;
         over = true;
+        root.classList.add("is-done");
         var right = i === mi, pts = right ? TOTAL : 0;
         btns.forEach(function (b, j) {
           b.disabled = true;
           if (j === mi) b.classList.add("is-key");
           else if (j === i) b.classList.add("is-wrong");
         });
-        hintbox.innerHTML = ""; // the reveal draws the map again, named, under the table
+        // the same map, in the same place, now with his name (2027-01-01: it went at the tap and came back under the table)
+        hintbox.innerHTML = figure(M.P.n + "'s shot map, " + D.s, SM.map(M, { label: M.P.n + "'s shot map, " + D.s }), SM.mapHref(M));
 
         var who = SM.esc(M.P.n);
         var verdict = right
@@ -168,14 +182,12 @@
           }).join("") + "</tr>";
         }).join("");
 
-        reveal.innerHTML = '<p class="verdict" tabindex="-1">' + verdict + "</p>"
+        reveal.innerHTML = '<p class="verdict ' + SM.res(pts, TOTAL) + '" tabindex="-1">' + verdict + "</p>"
           + '<div class="mtbl"><table class="mt"><caption>All four stat lines, ' + SM.esc(D.s)
           + ". The column marked Mystery is the answer." + (right ? "" : " The column marked Your pick is the name you chose.")
           + " Check any number on the site's " + SM.link(SM.SITE + encodeURIComponent(y) + ".html", SM.esc(D.s) + " page") + ".</caption>"
           + "<thead>" + head + "</thead><tbody>" + body + "</tbody></table></div>";
-        mapbox.innerHTML = figure(M.P.n + "'s shot map, " + D.s, SM.map(M, { label: M.P.n + "'s shot map, " + D.s }), SM.mapHref(M));
-        var v = reveal.querySelector(".verdict");
-        if (v && v.focus) v.focus();
+        SM.toResult(reveal.querySelector(".verdict"));
 
         done({ correct: pts, total: TOTAL, detail: { season: D.s, mystery: M.P.n, picked: four[i].P.n } });
       }

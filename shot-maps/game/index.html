@@ -7,6 +7,8 @@
 <!-- the installable app (plan 2026-10-15_113240, Phase 4): the site's manifest, one folder up; it opens here, on #daily -->
 <link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#111827">
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-192.png">
+<!-- a shared link's preview (1 January 2027): build_site.share_head's lines, Home's description (this page has none of its own); tests/test_pwa.py, P3 -->
+<meta property="og:title" content="Shot Maps: Games"><meta property="og:description" content="Where the NBA&#x27;s leading scorers shot from, season by season, against the league."><meta property="og:type" content="website"><meta property="og:url" content="https://jbenhart44.github.io/shot-maps/game/"><meta property="og:image" content="https://jbenhart44.github.io/shot-maps/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="site.css">
 <style>
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
@@ -28,8 +30,33 @@
 .gmap{width:100%;height:auto;display:block}
 .gmap .hx{cursor:pointer}
 .gmap .hx:hover{stroke:#111827;stroke-width:1.4}
-.round{background:#fff;border:1px solid var(--line,#e5e7eb);border-radius:8px;padding:12px;margin:0 0 12px}
+.round{background:#fff;border:1px solid var(--line,#e5e7eb);border-radius:8px;padding:12px;margin:0 0 12px;scroll-margin-top:8px}
 .ok{color:#166534;font-weight:700} .no{color:#C8102E;font-weight:700}
+/* one result box for every game's answer (plan/PLAN_2026-12-31_games_then_look.md, A5; shared.js SM.res): green for full
+   points, orange for part, red for none. The words are each game's own. #stage, so no game's own sizes override it. Focus
+   moves here after an answer; a ring shows only for a player on the keyboard (it read as a text field) */
+#stage .res{border-left:6px solid transparent;border-radius:6px;padding:10px 12px;font-size:1.08rem;font-weight:600;margin:10px 0}
+#stage .res.r-full{background:#dcfce7;border-color:#166534}
+#stage .res.r-part{background:#fff7ed;border-color:#9a3412}
+#stage .res.r-none{background:#fee2e2;border-color:#C8102E}
+#stage .res .ok,#stage .res .no{color:inherit}
+#stage .res:focus:not(:focus-visible){outline:none}
+/* once a round is answered its score and Next round stay at the bottom of the screen: they stood one to two screens down in four
+   games (2027-01-01). shared.js SM.hold puts "held" on the bar, "fresh" for its first half second, and its height in --bar: the margin that
+   keeps an answer, or a link reached by Tab, clear of it */
+#stage .gbar.held{position:sticky;bottom:0;z-index:2;margin:12px 0 0;padding:8px 12px;background:var(--card,#fff);border-top:1px solid var(--line,#d9dce1)}
+#stage .gbar.fresh .gbtn{pointer-events:none}
+#stage .res,#stage .h2h-out,#stage .round a{scroll-margin-bottom:var(--bar,0px)}
+/* one mark a round on the Quiz's and the Daily's end screens (shared.js SM.marks): solid, half, or crossed */
+.marks{display:flex;gap:6px;margin:0 0 12px}
+.marks i{width:16px;height:16px;border-radius:4px;border:2px solid #c3c8cf;box-sizing:border-box;background:#fff}
+.marks i.full{background:#166534;border-color:#166534}
+.marks i.part{background:linear-gradient(90deg,#9a3412 50%,#fff 50%);border-color:#9a3412}
+.marks i.none{border-color:#C8102E;background:linear-gradient(45deg,transparent 42%,#C8102E 42%,#C8102E 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#C8102E 42%,#C8102E 58%,transparent 58%),#fff}
+/* the Daily's share link in one piece on a phone: squeezed between "Share" and "Copy" it broke into three, like a bad link
+   (phone review 2026-12-31). It takes its own row, in type that fits it from 360 px up. Here, not in daily.js, which has no
+   rule by screen width */
+@media (max-width:640px){#stage .dshare .dline{order:3;flex:1 1 100%;font-size:clamp(.72rem,3.2vw,1rem);text-wrap:balance}}
 /* the five tabs stay on one row on a phone (council 2026-10-11: they wrapped to three rows): five equal tabs, a long
    name on two lines inside its tab, never a sideways scroll */
 @media (max-width:640px){.tabs{flex-wrap:nowrap;gap:4px}
@@ -64,8 +91,10 @@
 <main>
 <!-- No banner since 2026-10-15 (plan 2026-10-15_113240, Phase 1): the games are built, tested and published by
      tools/publish.py, so "Mockup, a first draft" no longer said what the page is. -->
-<nav class="tabs" id="tabs" role="tablist" aria-label="Games"></nav>
-<div class="levels" id="levels" role="group" aria-label="Players"><span class="lvlab">Players:</span></div>
+<!-- the six names are here before data.js arrives, and a tap on one meanwhile opens it when it does (2027-01-01: on a weak signal
+     the page stood empty for 7.5 seconds). The script below replaces them and shows the Players bar -->
+<nav class="tabs" id="tabs" role="tablist" aria-label="Games" onclick="if(event.target.id!=='tabs')location.hash=event.target.id.slice(4)"><button type="button" role="tab" aria-selected="false" aria-controls="stage" id="tab-h2h">Head to Head</button><button type="button" role="tab" aria-selected="false" aria-controls="stage" id="tab-spot">Hot Spot</button><button type="button" role="tab" aria-selected="false" aria-controls="stage" id="tab-mystery">Guess the Hooper</button><button type="button" role="tab" aria-selected="false" aria-controls="stage" id="tab-match">Map Match</button><button type="button" role="tab" aria-selected="false" aria-controls="stage" id="tab-quiz">Quiz</button><button type="button" role="tab" aria-selected="false" aria-controls="stage" id="tab-daily">Daily Challenge</button></nav>
+<div class="levels" id="levels" role="group" aria-label="Players" hidden><span class="lvlab">Players:</span></div>
 <!-- the loading line (plan 2026-10-20_173559, Phase 1): data.js is about 1.35 MB on the wire; the first tab replaces it -->
 <section id="stage" role="tabpanel" aria-live="polite"><p class="mode-blurb">Loading the games&hellip;</p></section>
 </main>
@@ -93,8 +122,10 @@ Team logos: NBA.com; the Seattle SuperSonics logo: Wikipedia. Team colors: <a hr
   // The players' level for the four practice games (Jake, 2026-10-15): Easy the most looked-up players on Wikipedia,
   // Hard the least (shared.js SM.level). Kept on this device; Easy until a player picks another. The Daily Challenge
   // ignores it: it draws its own mix of levels, the same for everyone (daily.js).
-  // redraw: the open practice game's "draw a new round" (go, in practice()); null on the Daily
-  var LV_KEY = "shotmaps-level", current = null, redraw = null;
+  // redraw: the open practice game's "draw a new round" (go, in practice()); null on the Daily and the Quiz
+  // waiting: that round has not been answered yet. A second tap on the tab or level already lit then leaves it alone: it
+  // used to throw the round away, and the tab set the score back to 0 of 0 (plan/PLAN_2026-12-31_games_then_look.md, A4)
+  var LV_KEY = "shotmaps-level", current = null, redraw = null, waiting = false;
   function savedLevel() {
     try { var v = window.localStorage.getItem(LV_KEY); if (SM.LEVELS.some(function (l) { return l[0] === v; })) return v; } catch (e) {}
     return "easy";
@@ -104,12 +135,13 @@ Team logos: NBA.com; the Seattle SuperSonics logo: Wikipedia. Team colors: <a hr
     var b = SM.h("button", { type: "button", "data-lv": l[0], "aria-pressed": String(l[0] === SM.level) });
     b.textContent = l[1];
     b.addEventListener("click", function () {
+      var lit = SM.level === l[0];
       SM.level = l[0];
       try { window.localStorage.setItem(LV_KEY, l[0]); } catch (e) {}
       lvBtns.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
       // a new round at the new level; the running score stays (plan 2026-10-20_173559, Phase 1: re-running the game
       // here set the score back to 0 of 0 with no word to the player)
-      if (current && current.id !== "daily" && redraw) redraw();
+      if (current && current.id !== "daily" && redraw && !(lit && waiting)) redraw();
     });
     lvBar.appendChild(b);
     return b;
@@ -121,24 +153,39 @@ Team logos: NBA.com; the Seattle SuperSonics logo: Wikipedia. Team colors: <a hr
   // after this click handler's own lvBar.hidden line, so the quiz's setting wins)
   if (SM.quiz) items.push({ id: "quiz", title: "Quiz", run: function () { redraw = null; stage.innerHTML = ""; SM.quiz.mount(stage); } });
   if (SM.daily) items.push({ id: "daily", title: "Daily Challenge", run: function () { redraw = null; stage.innerHTML = ""; SM.daily.mount(stage); } });
+  // each practice game's score and open round, kept while the page is open, as the Quiz keeps its quiz: a look at another
+  // game set "Score: 11 of 17" back to 0 of 0 (2027-01-01). A level changed meanwhile deals a new round, as its button does
+  var kept = {};
   function practice(m) {
     stage.innerHTML = "";
+    var g = kept[m.id];
+    if (g) {
+      g.parts.forEach(function (x) { stage.appendChild(x); });
+      redraw = g.go; waiting = g.next.disabled;
+      if (g.lv !== SM.level) g.go(true);
+      return;
+    }
+    g = kept[m.id] = {};
     var right = 0, total = 0, n = 0;
     if (m.blurb) stage.appendChild(SM.h("p", { class: "mode-blurb" }, SM.esc(m.blurb)));
     var bar = SM.h("div", { class: "gbar" }), score = SM.h("span", { class: "gscore" }, "Score: 0 of 0");
     var host = SM.h("div");
-    var next = SM.button("Next round", "", go);
+    // the next round starts at the top of the screen, as in the Quiz and the Daily (shared.js SM.toHeading): focus() alone
+    // left it above the screen in WebKit, 67 to 1,924 px up, in 60 of 60 tries (plan A1; tests/browser/play_games.py G2)
+    var next = SM.button("Next round", "", function () { go(); SM.toHeading(host.firstChild); });
     bar.appendChild(score); bar.appendChild(next);
     stage.appendChild(host); stage.appendChild(bar);
-    function go() {
-      next.disabled = true; host.innerHTML = "";
+    g.parts = Array.prototype.slice.call(stage.children); g.next = next; g.go = go;
+    // deal a round. back: dealt on a return to this tab, so focus stays on the tab
+    function go(back) {
+      next.disabled = true; waiting = true; host.innerHTML = ""; g.lv = SM.level; SM.hold(bar, false);
       // focus moves to the new round, so a keyboard player who pressed Enter on "Next round" is not sent back to the top
       var el = SM.h("div", { class: "round", tabindex: "-1" }); host.appendChild(el);
-      if (n > 0) el.focus();
+      if (n > 0 && !back) el.focus();
       m.round(el, SM.rng(m.id + ":" + (++n) + ":" + Math.random()), function (res) {
         right += res.correct; total += res.total;
         score.textContent = "Score: " + right + " of " + total;
-        next.disabled = false;
+        next.disabled = false; waiting = false; SM.hold(bar, true);
       });
     }
     redraw = go;
@@ -147,16 +194,24 @@ Team logos: NBA.com; the Seattle SuperSonics logo: Wikipedia. Team colors: <a hr
   // Tabs a keyboard can use (plan 2026-10-15_113240, Phase 2, gate G2): each tab names the panel it controls, the
   // selected tab is the one Tab reaches (the others have tabindex -1), and Right/Left Arrow, Home and End move to a tab,
   // focus it and open it, wrapping at the ends (the WAI-ARIA tabs pattern, automatic activation).
+  // still: a plain visit is opening the first tab, so nothing scrolls
+  var still = false;
+  tabs.innerHTML = ""; tabs.onclick = null;
   items.forEach(function (it, i) {
     var b = SM.h("button", { type: "button", role: "tab", "aria-selected": "false", "aria-controls": "stage", tabindex: "-1", id: "tab-" + it.id });
     b.textContent = it.title;
     b.addEventListener("click", function () {
+      // the practice game already open: a waiting round stays, an answered one gives the next round, and the score is kept
+      if (current === it && redraw) { if (!waiting) redraw(); return; }
       Array.prototype.forEach.call(tabs.children, function (c) { c.setAttribute("aria-selected", "false"); c.setAttribute("tabindex", "-1"); });
       b.setAttribute("aria-selected", "true"); b.setAttribute("tabindex", "0");
       stage.setAttribute("aria-labelledby", b.id);
       current = it;
       lvBar.hidden = it.id === "daily";
       it.run();
+      // on a phone a practice game opens on its round, from its tab or a link that names it: Guess the Hooper since 2026-12-31
+      // (Jake), all four since 2027-01-01, as Hot Spot opened with no question on the screen. Never a plain visit
+      if (redraw && !still && window.matchMedia && window.matchMedia("(max-width:640px)").matches) SM.toHeading(stage.querySelector(".round"));
       try { history.replaceState(null, "", "#" + it.id); } catch (e) {}
     });
     tabs.appendChild(b);
@@ -173,8 +228,10 @@ Team logos: NBA.com; the Seattle SuperSonics logo: Wikipedia. Team colors: <a hr
     all[j].click();
     all[j].focus();
   });
-  var want = location.hash.slice(1), first = document.getElementById("tab-" + want) || tabs.firstChild;
+  var want = document.getElementById("tab-" + location.hash.slice(1)), first = want || tabs.firstChild;
+  still = !want;
   if (first) first.click();
+  still = false;
 })();
 </script>
 </body>
